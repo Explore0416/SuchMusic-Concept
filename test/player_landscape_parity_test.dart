@@ -151,6 +151,18 @@ final Finder _playlistEntry = find.byWidgetPredicate(
           'assets/images/svg/Playlist_Alternate.svg',
 );
 
+/// 控制行的四枚 SVG（动作行四图标必须与它们逐一对齐）
+Finder _controlSvg(String asset) => find.byWidgetPredicate(
+  (w) =>
+      w is SvgPicture &&
+      w.bytesLoader is SvgAssetLoader &&
+      (w.bytesLoader as SvgAssetLoader).assetName == asset,
+);
+
+final Finder _cycleIcon = _controlSvg('assets/images/svg/Play_cycle.svg');
+final Finder _previousIcon = _controlSvg('assets/images/svg/Previous.svg');
+final Finder _nextIcon = _controlSvg('assets/images/svg/Next.svg');
+
 /// 横屏封面：分栏左栏里唯一用 [AspectRatio] 撑正方形的元素。
 final Finder _landscapeCover = find.byType(AspectRatio);
 
@@ -252,46 +264,46 @@ void main() {
           );
         }
 
-        // 与上方进度条同一宽度带：整行落在左半屏、四个入口等距铺开，
-        // 首尾中心收在进度条左右边界内（不是挤在左端，也不是横跨整屏）
-        final rects = <Rect>[
+        // 像素级对齐：底部四图标与上方控制行共用 5 槽网格，
+        // 下载↔循环、分享↔上一首、定时↔下一首、更多↔列表，中心误差 ≤1px。
+        final actionCenters = <double>[
           for (final icon in _actionIcons)
-            tester.getRect(_actionHitAreaByIcon(icon)),
+            tester.getRect(find.byIcon(icon)).center.dx,
         ];
-        final centers = <double>[for (final r in rects) r.center.dx];
-        expect(
-          rects.last.right,
-          lessThanOrEqualTo(size.width * 0.5),
-          reason: '动作行应只占左栏（right=${rects.last.right}）',
-        );
-
-        final gaps = <double>[
-          for (var i = 1; i < centers.length; i++) centers[i] - centers[i - 1],
+        final controlCenters = <double>[
+          tester.getRect(_cycleIcon).center.dx,
+          tester.getRect(_previousIcon).center.dx,
+          tester.getRect(_nextIcon).center.dx,
+          tester.getRect(_playlistEntry).center.dx,
         ];
-        for (final gap in gaps) {
+        for (var i = 0; i < 4; i++) {
           expect(
-            (gap - gaps.first).abs(),
-            lessThan(2.0),
-            reason: '四个入口应等距铺开（gaps=$gaps）',
+            actionCenters[i],
+            closeTo(controlCenters[i], 1.0),
+            reason:
+                '「${_actionLabels[i]}」应与上方控制按钮同轴：'
+                'action=${actionCenters[i]} vs control=${controlCenters[i]}',
           );
         }
-        expect(
-          gaps.first,
-          greaterThan(44.0),
-          reason: '入口之间不该挤在一起（gap=${gaps.first}）',
-        );
-
-        final progressRect = tester.getRect(find.byType(ProgressBar));
-        expect(
-          centers.first,
-          greaterThan(progressRect.left),
-          reason: '首个图标应落在进度条左边界内（与上方控制行同宽度带）',
-        );
-        expect(
-          centers.last,
-          lessThan(progressRect.right),
-          reason: '末个图标应落在进度条右边界内（与上方控制行同宽度带）',
-        );
+        // 播放键正下方必须是空的（第 3 槽留空，两行共享网格）
+        final playCenter = tester
+            .getRect(
+              find.byWidgetPredicate(
+                (w) =>
+                    w is Icon &&
+                    (w.icon == Icons.play_arrow_rounded ||
+                        w.icon == Icons.pause_rounded),
+              ),
+            )
+            .center
+            .dx;
+        for (final c in actionCenters) {
+          expect(
+            (c - playCenter).abs(),
+            greaterThan(30),
+            reason: '动作行不应有图标落在播放键正下方',
+          );
+        }
 
         _expectOnScreen(tester, _likeIcon, size, '收藏按钮');
         _expectOnScreen(tester, _playlistEntry, size, '播放列表入口');

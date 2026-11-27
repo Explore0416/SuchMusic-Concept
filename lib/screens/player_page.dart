@@ -301,8 +301,10 @@ class _PlayerPageState extends State<PlayerPage> {
                       // 字号跟着**栏宽**走：一行约 13 个汉字。
                       // 固定 26 在 568×320 会把「雨纷纷 旧故里草木深」折成两行，
                       // 不封顶又会在平板上放大到 40+。扣掉左右各 25 的内边距。
-                      final lyricCap =
-                          ((constraints.maxWidth - 56) / 13).clamp(20.0, 32.0);
+                      final lyricCap = ((constraints.maxWidth - 56) / 13).clamp(
+                        20.0,
+                        32.0,
+                      );
                       return FullLyricDisplay(
                         // 当前行悬停在视口 28% 处（_doScroll 的锚点），上下留白
                         // 只需保证首行 / 末行也能滚到该锚点
@@ -317,31 +319,7 @@ class _PlayerPageState extends State<PlayerPage> {
             ],
           ),
         ),
-        const SizedBox(height: 2),
-        _buildSplitActionRow(),
-        const SizedBox(height: 6),
-      ],
-    );
-  }
-
-  /// 底部四个功能入口：**在左栏范围内均分，与上方进度条 / 播放控制左右对齐**，
-  /// 且只有图标没有文字。
-  ///
-  /// 复用主体的 48 / 52 分栏，并且用与左栏完全相同的左右内边距（24 / 16）——
-  /// 这样四个图标的分布带就是进度条、播放控制那一条，视觉上属于同一列。
-  /// 早先横跨整屏会让「更多」跑出左栏；全挤在左端（`MainAxisSize.min`）又会
-  /// 缩成一小撮、和上方控制行脱节，两种都不对。
-  Widget _buildSplitActionRow() {
-    return Row(
-      children: [
-        Expanded(
-          flex: 48,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 16, 0),
-            child: _buildActionRow(compact: true, iconOnly: true),
-          ),
-        ),
-        const Expanded(flex: 52, child: SizedBox.shrink()),
+        const SizedBox(height: 8),
       ],
     );
   }
@@ -362,10 +340,10 @@ class _PlayerPageState extends State<PlayerPage> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final availableHeight = constraints.maxHeight;
-          if (availableHeight >= 420) {
+          if (availableHeight >= 470) {
             return _buildSplitLeftFull();
           }
-          if (availableHeight >= 240) {
+          if (availableHeight >= 290) {
             return _buildSplitLeftCompact(
               availableHeight,
               constraints.maxWidth,
@@ -416,7 +394,7 @@ class _PlayerPageState extends State<PlayerPage> {
         const SizedBox(height: 10),
         const ProgressBar(),
         const SizedBox(height: 8),
-        _buildControls(),
+        _buildSplitTransport(),
         const SizedBox(height: 8),
       ],
     );
@@ -424,11 +402,12 @@ class _PlayerPageState extends State<PlayerPage> {
 
   /// 中档：小高度横屏（**手机横屏的主场景**，如 720×480 / 1080p 逻辑高 360）。
   ///
-  /// [availableHeight] 是左栏可用高度（已扣掉 TopBar 与底部动作行）。
-  /// 封面高度取三成（夹在 72~200），四块内容仍可能略超 —— 用 [FittedBox]
-  /// 等比兜底，宁可整体缩一度，也绝不允许 overflow。
+  /// [availableHeight] 是左栏可用高度（已扣掉 TopBar 与底部留白）。
+  /// 封面吃**剩余空间**（其他内容预留 236），而不是按固定百分比：动作行并入
+  /// 左栏后若仍按比例取封面，整列会被 FittedBox 缩小，动作图标热区随之跌破
+  /// 44（640×360 实测缩到 41.8），既点不准也破坏了「控制 / 动作两行同轴」。
   Widget _buildSplitLeftCompact(double availableHeight, double maxWidth) {
-    final coverSide = (availableHeight * 0.34).clamp(72.0, 200.0);
+    final coverSide = (availableHeight - 236).clamp(48.0, 200.0);
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: SizedBox(
@@ -450,7 +429,7 @@ class _PlayerPageState extends State<PlayerPage> {
             const SizedBox(height: 8),
             const ProgressBar(),
             const SizedBox(height: 4),
-            _buildControls(),
+            _buildSplitTransport(),
             const SizedBox(height: 4),
           ],
         ),
@@ -482,7 +461,7 @@ class _PlayerPageState extends State<PlayerPage> {
             const SizedBox(height: 8),
             const ProgressBar(),
             const SizedBox(height: 6),
-            _buildControls(),
+            _buildSplitTransport(),
             const SizedBox(height: 4),
           ],
         ),
@@ -902,52 +881,56 @@ class _PlayerPageState extends State<PlayerPage> {
   /// [iconOnly] 横屏底部专用：**只画图标不画文字**，`label` 仅作为无障碍
   /// 语义保留（TalkBack 仍能念出「下载 / 分享 / 定时 / 更多」）。
   Widget _buildActionRow({bool compact = false, bool iconOnly = false}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: _actionButtons(compact: compact, iconOnly: iconOnly),
+    );
+  }
+
+  /// 四个动作入口（下载 / 分享 / 定时 / 更多），供竖屏整行与横屏网格共用。
+  List<Widget> _actionButtons({bool compact = false, bool iconOnly = false}) {
     final song = _audioPlayer.currentSong;
     final hasSong = song != null;
     final hasSleep = _audioPlayer.hasSleepTimer;
-    return Row(
-      // 横向均分：四个图标铺在左栏那一条带上，与上方进度条 / 控制行同宽
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        _ActionButton(
-          icon: Icons.download_rounded,
-          label: _downloading
-              ? '${(_downloadProgress * 100).clamp(0, 100).toInt()}%'
-              : '下载',
-          onTap: hasSong && !_downloading ? _downloadCurrent : null,
-          compact: compact,
-          iconOnly: iconOnly,
-          // 纯图标时没有文字可写进度，改用图标位置的进度环表达
-          progress: iconOnly && _downloading ? _downloadProgress : null,
-        ),
-        _ActionButton(
-          icon: Icons.ios_share_rounded,
-          // 分享中改文案：用户能看到「点了、在等」，也不会以为没反应而连点
-          label: _sharing ? '分享中' : '分享',
-          onTap: hasSong && !_sharing ? _shareCurrent : null,
-          compact: compact,
-          iconOnly: iconOnly,
-        ),
-        _ActionButton(
-          icon: hasSleep ? Icons.timer_rounded : Icons.timer_outlined,
-          // 竖屏文字就是状态本身（「剩 12 分」）；纯图标时读屏需要完整语义
-          label: iconOnly
-              ? (hasSleep ? '定时关闭：${_sleepLabel()}' : '定时关闭')
-              : _sleepLabel(),
-          active: hasSleep,
-          onTap: _showSleepSheet,
-          compact: compact,
-          iconOnly: iconOnly,
-        ),
-        _ActionButton(
-          icon: Icons.more_horiz_rounded,
-          label: '更多',
-          onTap: hasSong ? _showMoreSheet : null,
-          compact: compact,
-          iconOnly: iconOnly,
-        ),
-      ],
-    );
+    return <Widget>[
+      _ActionButton(
+        icon: Icons.download_rounded,
+        label: _downloading
+            ? '${(_downloadProgress * 100).clamp(0, 100).toInt()}%'
+            : '下载',
+        onTap: hasSong && !_downloading ? _downloadCurrent : null,
+        compact: compact,
+        iconOnly: iconOnly,
+        // 纯图标时没有文字可写进度，改用图标位置的进度环表达
+        progress: iconOnly && _downloading ? _downloadProgress : null,
+      ),
+      _ActionButton(
+        icon: Icons.ios_share_rounded,
+        // 分享中改文案：用户能看到「点了、在等」，也不会以为没反应而连点
+        label: _sharing ? '分享中' : '分享',
+        onTap: hasSong && !_sharing ? _shareCurrent : null,
+        compact: compact,
+        iconOnly: iconOnly,
+      ),
+      _ActionButton(
+        icon: hasSleep ? Icons.timer_rounded : Icons.timer_outlined,
+        // 竖屏文字就是状态本身（「剩 12 分」）；纯图标时读屏需要完整语义
+        label: iconOnly
+            ? (hasSleep ? '定时关闭：${_sleepLabel()}' : '定时关闭')
+            : _sleepLabel(),
+        active: hasSleep,
+        onTap: _showSleepSheet,
+        compact: compact,
+        iconOnly: iconOnly,
+      ),
+      _ActionButton(
+        icon: Icons.more_horiz_rounded,
+        label: '更多',
+        onTap: hasSong ? _showMoreSheet : null,
+        compact: compact,
+        iconOnly: iconOnly,
+      ),
+    ];
   }
 
   Future<void> _downloadCurrent() async {
@@ -1131,6 +1114,142 @@ class _PlayerPageState extends State<PlayerPage> {
     return '$m:$s';
   }
 
+  /// 播放控制五件套：循环 / 上一首 / 播放 / 下一首 / 列表（横竖屏共用）。
+  List<Widget> _controlItems() {
+    return <Widget>[
+      _hitTarget(
+        _isFmMode
+            ? Opacity(
+                opacity: 0.3,
+                child: SvgPicture.asset(
+                  'assets/images/svg/Play_cycle.svg',
+                  width: 24,
+                  height: 24,
+                  colorFilter: const ColorFilter.mode(
+                    Colors.white,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              )
+            : GestureDetector(
+                onTap: () => _audioPlayer.togglePlayMode(),
+                child: ValueListenableBuilder<PlayMode>(
+                  valueListenable: _playModeNotifier,
+                  builder: (_, mode, _) {
+                    final icon = switch (mode) {
+                      PlayMode.loop => 'assets/images/svg/Play_cycle.svg',
+                      PlayMode.single => 'assets/images/svg/play-once.svg',
+                      PlayMode.shuffle => 'assets/images/svg/shuffle-one.svg',
+                    };
+                    // 播放模式切换：纯淡入淡出 + 轻微缩放，不做旋转
+                    // （旋转会让图标像在「转圈」，切换顺序 / 随机时尤其明显）
+                    return AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeOutCubic,
+                      transitionBuilder: (child, animation) {
+                        return FadeTransition(
+                          opacity: animation,
+                          child: ScaleTransition(
+                            scale: Tween<double>(
+                              begin: 0.84,
+                              end: 1.0,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: SvgPicture.asset(
+                        icon,
+                        key: ValueKey<PlayMode>(mode),
+                        width: 24,
+                        height: 24,
+                        colorFilter: const ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+      ),
+      _hitTarget(
+        GestureDetector(
+          onTap: _isFmMode ? null : () => _audioPlayer.playPrevious(),
+          child: Opacity(
+            opacity: _isFmMode ? 0.3 : 1.0,
+            child: SvgPicture.asset(
+              'assets/images/svg/Previous.svg',
+              width: 32,
+              height: 32,
+              colorFilter: const ColorFilter.mode(
+                Colors.white,
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
+        ),
+      ),
+      Container(
+        width: 68,
+        height: 68,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white,
+        ),
+        child: IconButton(
+          onPressed: () => _audioPlayer.togglePlayPause(),
+          tooltip: _isPlaying ? '暂停' : '播放',
+          icon: Icon(
+            _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+            size: 36,
+            color: const Color(0xFF15171C),
+          ),
+        ),
+      ),
+      _hitTarget(
+        GestureDetector(
+          onTap: () => _audioPlayer.playNext(),
+          child: SvgPicture.asset(
+            'assets/images/svg/Next.svg',
+            width: 32,
+            height: 32,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          ),
+        ),
+      ),
+      _hitTarget(
+        _isFmMode
+            ? GestureDetector(
+                onTap: () => _audioPlayer.fmTrash(),
+                child: SvgPicture.asset(
+                  'assets/images/svg/thumb_down.svg',
+                  width: 28,
+                  height: 28,
+                  colorFilter: const ColorFilter.mode(
+                    Colors.white,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              )
+            : GestureDetector(
+                onTap: () => _showPlaylistSheet(context),
+                child: SvgPicture.asset(
+                  'assets/images/svg/Playlist_Alternate.svg',
+                  width: 24,
+                  height: 24,
+                  colorFilter: const ColorFilter.mode(
+                    Colors.white,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
+      ),
+    ];
+  }
+
+  /// 竖屏控制行：保持 430 设计稿的 spaceBetween + 左右 25 内边距。
   Widget _buildControls() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 25),
@@ -1138,142 +1257,7 @@ class _PlayerPageState extends State<PlayerPage> {
         builder: (context, constraints) {
           // 5 项最小总宽：48*4 + 72 = 264；空间不足时整体等比缩放，避免溢出
           const minNeeded = Responsive.minTouchTarget * 4 + 72;
-          final items = <Widget>[
-            _hitTarget(
-              _isFmMode
-                  ? Opacity(
-                      opacity: 0.3,
-                      child: SvgPicture.asset(
-                        'assets/images/svg/Play_cycle.svg',
-                        width: 24,
-                        height: 24,
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    )
-                  : GestureDetector(
-                      onTap: () => _audioPlayer.togglePlayMode(),
-                      child: ValueListenableBuilder<PlayMode>(
-                        valueListenable: _playModeNotifier,
-                        builder: (_, mode, _) {
-                          final icon = switch (mode) {
-                            PlayMode.loop => 'assets/images/svg/Play_cycle.svg',
-                            PlayMode.single =>
-                              'assets/images/svg/play-once.svg',
-                            PlayMode.shuffle =>
-                              'assets/images/svg/shuffle-one.svg',
-                          };
-                          // 播放模式切换：纯淡入淡出 + 轻微缩放，不做旋转
-                          // （旋转会让图标像在「转圈」，切换顺序 / 随机时尤其明显）
-                          return AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 220),
-                            switchInCurve: Curves.easeOutCubic,
-                            switchOutCurve: Curves.easeOutCubic,
-                            transitionBuilder: (child, animation) {
-                              return FadeTransition(
-                                opacity: animation,
-                                child: ScaleTransition(
-                                  scale: Tween<double>(
-                                    begin: 0.84,
-                                    end: 1.0,
-                                  ).animate(animation),
-                                  child: child,
-                                ),
-                              );
-                            },
-                            child: SvgPicture.asset(
-                              icon,
-                              key: ValueKey<PlayMode>(mode),
-                              width: 24,
-                              height: 24,
-                              colorFilter: const ColorFilter.mode(
-                                Colors.white,
-                                BlendMode.srcIn,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-            ),
-            _hitTarget(
-              GestureDetector(
-                onTap: _isFmMode ? null : () => _audioPlayer.playPrevious(),
-                child: Opacity(
-                  opacity: _isFmMode ? 0.3 : 1.0,
-                  child: SvgPicture.asset(
-                    'assets/images/svg/Previous.svg',
-                    width: 32,
-                    height: 32,
-                    colorFilter: const ColorFilter.mode(
-                      Colors.white,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Container(
-              width: 68,
-              height: 68,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white,
-              ),
-              child: IconButton(
-                onPressed: () => _audioPlayer.togglePlayPause(),
-                tooltip: _isPlaying ? '暂停' : '播放',
-                icon: Icon(
-                  _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  size: 36,
-                  color: const Color(0xFF15171C),
-                ),
-              ),
-            ),
-            _hitTarget(
-              GestureDetector(
-                onTap: () => _audioPlayer.playNext(),
-                child: SvgPicture.asset(
-                  'assets/images/svg/Next.svg',
-                  width: 32,
-                  height: 32,
-                  colorFilter: const ColorFilter.mode(
-                    Colors.white,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
-            ),
-            _hitTarget(
-              _isFmMode
-                  ? GestureDetector(
-                      onTap: () => _audioPlayer.fmTrash(),
-                      child: SvgPicture.asset(
-                        'assets/images/svg/thumb_down.svg',
-                        width: 28,
-                        height: 28,
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    )
-                  : GestureDetector(
-                      onTap: () => _showPlaylistSheet(context),
-                      child: SvgPicture.asset(
-                        'assets/images/svg/Playlist_Alternate.svg',
-                        width: 24,
-                        height: 24,
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    ),
-            ),
-          ];
+          final items = _controlItems();
           if (constraints.maxWidth >= minNeeded) {
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1293,6 +1277,49 @@ class _PlayerPageState extends State<PlayerPage> {
           );
         },
       ),
+    );
+  }
+
+  /// 横屏「控制行 + 动作行」组合块：**两行共用同一个 5 槽网格**。
+  ///
+  /// 动作行 4 个图标落在槽 1 / 2 / 4 / 5，分别与上方的循环、上一首、
+  /// 下一首、列表**中心逐一对齐**（播放键正下方留空）。旧实现两行各自
+  /// spaceBetween / spaceEvenly，4 槽与 5 槽的均分基准不同，底部首尾比
+  /// 上方各缩进约 40px，肉眼可见「底下比上面少一圈」。
+  Widget _buildSplitTransport() {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // 与竖屏同一套最小宽度：不足时整块等比缩放，两行缩放比一致 → 永远对齐
+        const minNeeded = Responsive.minTouchTarget * 4 + 72;
+        final actions = _actionButtons(compact: true, iconOnly: true);
+        final content = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                for (final item in _controlItems())
+                  Expanded(child: Center(child: item)),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Expanded(child: Center(child: actions[0])),
+                Expanded(child: Center(child: actions[1])),
+                // 播放键正下方留空：两行共享 5 槽网格，这里是对齐的代价也是意义
+                const Expanded(child: SizedBox.shrink()),
+                Expanded(child: Center(child: actions[2])),
+                Expanded(child: Center(child: actions[3])),
+              ],
+            ),
+          ],
+        );
+        if (constraints.maxWidth >= minNeeded) return content;
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(width: minNeeded, child: content),
+        );
+      },
     );
   }
 
