@@ -12,6 +12,9 @@ analyzer:
     - build/**
     - android/**
     - web/**
+    # 随源码附带的 netease_music_api 子包，其 test/ 依赖 mockito 但未单独
+    # 解析依赖（App 构建不编译它），排除以免 analyze 报 extends_non_class。
+    - packages/netease_music_api/test/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
