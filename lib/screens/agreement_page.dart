@@ -310,7 +310,7 @@ class _AgreementConsentDialog extends StatefulWidget {
 }
 
 class _AgreementConsentDialogState extends State<_AgreementConsentDialog> {
-  static const Color _themeBlue = Color(0xFF2F84FE);
+  // 主题蓝统一走 AppColors.brand
   bool _agreed = false;
   bool _hasRead = false; // 协议要点是否已滚动到底部
   final ScrollController _scrollCtrl = ScrollController();
@@ -411,8 +411,8 @@ class _AgreementConsentDialogState extends State<_AgreementConsentDialog> {
                         child: Text(
                           '点击查看《SuchMusic概念版 用户协议》全文 >',
                           style: TextStyle(
-                            fontSize: 12.5 * k,
-                            color: _themeBlue,
+                            fontSize: 12 * k,
+                            color: AppColors.brand,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -428,7 +428,7 @@ class _AgreementConsentDialogState extends State<_AgreementConsentDialog> {
                 '请先将上方协议内容阅读至底部',
                 style: TextStyle(
                   fontSize: 12 * k,
-                  color: const Color(0xFF999999),
+                  color: AppColors.inkTertiary,
                 ),
               ),
             ],
@@ -445,7 +445,7 @@ class _AgreementConsentDialogState extends State<_AgreementConsentDialog> {
                     child: Checkbox(
                       value: _agreed,
                       onChanged: (v) => setState(() => _agreed = v ?? false),
-                      activeColor: _themeBlue,
+                      activeColor: AppColors.brand,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       visualDensity: VisualDensity.compact,
                     ),
@@ -456,15 +456,15 @@ class _AgreementConsentDialogState extends State<_AgreementConsentDialog> {
                       TextSpan(
                         text: '我已阅读并同意 ',
                         style: TextStyle(
-                          fontSize: 12.5 * k,
-                          color: const Color(0xFF333333),
+                          fontSize: 12 * k,
+                          color: AppColors.ink,
                         ),
                         children: [
                           TextSpan(
                             text: '《SuchMusic概念版 用户协议》',
                             style: TextStyle(
-                              fontSize: 12.5 * k,
-                              color: _themeBlue,
+                              fontSize: 12 * k,
+                              color: AppColors.brand,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

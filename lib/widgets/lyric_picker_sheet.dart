@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../models/song_model.dart';
 import '../services/local_lyric_service.dart';
 import '../services/sources/source_manager.dart';
+import '../theme/app_theme.dart';
 
 /// 弹出「选择歌词」底部弹窗：按歌名搜索 → 从结果里挑一条 → 用它的歌词。
 ///
@@ -15,10 +16,10 @@ import '../services/sources/source_manager.dart';
 Future<bool> showLyricPickerSheet(BuildContext context, SongModel song) async {
   final result = await showModalBottomSheet<bool>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: AppColors.surface,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
     ),
     builder: (ctx) {
       // 键盘弹起时把弹层整体上推，避免遮挡搜索框
@@ -59,9 +60,7 @@ class _LyricPickerBody extends StatefulWidget {
 
 class _LyricPickerBodyState extends State<_LyricPickerBody> {
   // 项目主色 / 副标题灰
-  static const Color _accent = Color(0xFF2F84FE);
-  static const Color _sub = Color(0xFF838383);
-  static const Color _divider = Color(0xFFEEEEEE);
+  // 强调 / 次级 / 分隔统一走令牌（旧本地常量已移除）
 
   /// 搜索输入防抖时长
   static const Duration _debounce = Duration(milliseconds: 250);
@@ -172,7 +171,7 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _buildHeader(),
-          const Divider(height: 1, color: _divider),
+          const Divider(height: 1, color: AppColors.hairline),
           _buildSearchField(),
           _buildHint(),
           Flexible(child: _buildBody()),
@@ -196,17 +195,17 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
                 const Text(
                   '选择歌词',
                   style: TextStyle(
-                    color: Colors.black87,
-                    fontSize: 16,
+                    color: AppColors.ink,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpace.xs),
                 Text(
                   '为《${widget.song.name}》选择歌词',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _sub, fontSize: 12.5),
+                  style: const TextStyle(color: AppColors.inkSecondary, fontSize: 12),
                 ),
               ],
             ),
@@ -215,8 +214,12 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
             onTap: () => Navigator.of(context).pop(false),
             behavior: HitTestBehavior.opaque,
             child: const Padding(
-              padding: EdgeInsets.all(4),
-              child: Icon(Icons.close, color: Colors.black54, size: 22),
+              padding: EdgeInsets.all(AppSpace.xs),
+              child: Icon(
+                Icons.close,
+                color: AppColors.inkSecondary,
+                size: 22,
+              ),
             ),
           ),
         ],
@@ -230,21 +233,21 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFFF5F6F8),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.surfaceMuted,
+          borderRadius: BorderRadius.circular(AppRadius.row),
         ),
         child: TextField(
           controller: _controller,
           textInputAction: TextInputAction.search,
           onSubmitted: (value) => _search(value.trim()),
-          style: const TextStyle(color: Colors.black87, fontSize: 14.5),
+          style: const TextStyle(color: AppColors.ink, fontSize: 15),
           decoration: const InputDecoration(
             isDense: true,
             border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-            prefixIcon: Icon(Icons.search, color: _sub, size: 20),
+            contentPadding: EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.md),
+            prefixIcon: Icon(Icons.search, color: AppColors.inkSecondary, size: 20),
             hintText: '输入歌名搜索',
-            hintStyle: TextStyle(color: _sub, fontSize: 14),
+            hintStyle: TextStyle(color: AppColors.inkSecondary, fontSize: 15),
           ),
         ),
       ),
@@ -259,12 +262,12 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Row(
         children: [
-          const Icon(Icons.info_outline, color: _sub, size: 15),
+          const Icon(Icons.info_outline, color: AppColors.inkSecondary, size: 15),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
               hint,
-              style: const TextStyle(color: _sub, fontSize: 12.5),
+              style: const TextStyle(color: AppColors.inkSecondary, fontSize: 12),
             ),
           ),
         ],
@@ -283,7 +286,7 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
             height: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: _accent,
+              color: AppColors.brand,
             ),
           ),
         ),
@@ -295,13 +298,13 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
         child: Center(
           child: Text(
             '没有找到相关歌曲',
-            style: TextStyle(color: _sub, fontSize: 13.5),
+            style: TextStyle(color: AppColors.inkSecondary, fontSize: 12),
           ),
         ),
       );
     }
     return ListView.builder(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: AppSpace.sm),
       itemCount: _results.length,
       itemBuilder: (ctx, index) => _buildItem(_results[index]),
     );
@@ -311,13 +314,13 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
   Widget _buildItem(SongModel item) {
     return ListTile(
       dense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: 2),
       title: Text(
         item.name.isEmpty ? '未知歌曲' : item.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(
-          color: Colors.black87,
+          color: AppColors.ink,
           fontSize: 15,
           fontWeight: FontWeight.w500,
         ),
@@ -328,7 +331,7 @@ class _LyricPickerBodyState extends State<_LyricPickerBody> {
               item.artist.isEmpty ? item.album : item.artist,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: _sub, fontSize: 12.5),
+              style: const TextStyle(color: AppColors.inkSecondary, fontSize: 12),
             ),
       onTap: _picking ? null : () => _pick(item),
     );

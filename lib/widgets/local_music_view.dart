@@ -215,7 +215,7 @@ class _LocalMusicViewState extends State<LocalMusicView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 15, right: 15, top: 4),
+          padding: const EdgeInsets.only(left: 15, right: 15, top: AppSpace.xs),
           child: _buildHeader(),
         ),
         Expanded(
@@ -263,7 +263,7 @@ class _LocalMusicViewState extends State<LocalMusicView>
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpace.sm),
           _buildSkeletonBox(22, 22, 11),
         ],
       ),
@@ -320,7 +320,7 @@ class _LocalMusicViewState extends State<LocalMusicView>
             onPressed: _songs.isEmpty || _loading ? null : _playAll,
             style: FilledButton.styleFrom(
               minimumSize: const Size(0, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
             ),
             icon: const Icon(Icons.play_arrow_rounded, size: 20),
             label: const Text('播放全部'),
@@ -388,7 +388,7 @@ class _LocalMusicViewState extends State<LocalMusicView>
               onPressed: onAction,
               style: FilledButton.styleFrom(
                 minimumSize: const Size(0, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpace.xl),
               ),
               child: Text(actionLabel),
             ),
@@ -456,7 +456,7 @@ class _LocalMusicViewState extends State<LocalMusicView>
         final bytes = snapshot.data;
         if (bytes != null) {
           return ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.row),
             child: Image.memory(
               bytes,
               width: 48,
@@ -478,7 +478,7 @@ class _LocalMusicViewState extends State<LocalMusicView>
       height: 48,
       decoration: BoxDecoration(
         color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.row),
       ),
       child: const Icon(
         Icons.music_note_rounded,

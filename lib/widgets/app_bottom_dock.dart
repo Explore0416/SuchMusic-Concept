@@ -65,7 +65,7 @@ class AppBottomDock extends StatelessWidget {
       padding: EdgeInsets.only(
         left: AppLayout.dockMargin,
         right: AppLayout.dockMargin,
-        bottom: 8 + bottom,
+        bottom: AppSpace.sm + bottom,
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppRadius.hero),
@@ -598,7 +598,7 @@ class SideNowPlayingCard extends StatelessWidget {
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.row),
                         child: SizedBox(width: 40, height: 40, child: cover),
                       ),
                       const SizedBox(width: 10),
@@ -612,7 +612,7 @@ class SideNowPlayingCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppType.body.copyWith(
-                                fontSize: 13,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),

@@ -330,7 +330,7 @@ class _NeteaseQrLoginBodyState extends State<NeteaseQrLoginBody> {
                 Container(
                   width: 188,
                   height: 188,
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpace.md),
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(AppRadius.row),

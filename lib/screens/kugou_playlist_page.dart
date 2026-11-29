@@ -269,7 +269,7 @@ class _KugouPlaylistPageState extends State<KugouPlaylistPage> {
       if (g.playlists.isEmpty) {
         widgets.add(
           Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: AppSpace.md),
+            padding: const EdgeInsets.only(left: AppSpace.xs, bottom: AppSpace.md),
             child: Text(
               '暂无歌单，登录态可能已失效',
               style: AppType.caption.copyWith(color: AppColors.inkTertiary),
@@ -321,7 +321,7 @@ class _KugouPlaylistPageState extends State<KugouPlaylistPage> {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.row),
                 child: SizedBox(
                   width: 48,
                   height: 48,

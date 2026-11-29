@@ -116,7 +116,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         ? AppColors.brand
                         : AppColors.inkDisabled,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpace.md),
                   Text(kind.label, style: AppType.body),
                 ],
               ),

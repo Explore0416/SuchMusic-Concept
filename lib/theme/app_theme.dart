@@ -50,6 +50,63 @@ abstract final class AppColors {
 
   /// 深色播放页背景（不是纯黑）
   static const night = Color(0xFF101218);
+
+  // ---- night 深色语义色板：播放页专用，页内禁止散写黑色系 ----
+
+  /// 深色页画布：比 night 更深一档，让卡片浮起来
+  static const nightCanvas = Color(0xFF0B0D12);
+
+  /// 深色页基础表面（= night，语义别名）
+  static const nightSurface = Color(0xFF101218);
+
+  /// 深色页浮起卡片 / 次级表面
+  static const nightSurfaceRaised = Color(0xFF1A1D26);
+
+  /// 深色页发丝线 / 分隔线
+  static const nightHairline = Color(0xFF2A2F3C);
+
+  /// 深色页主文字（近白）
+  static const nightInk = Color(0xFFF4F5F7);
+
+  /// 深色页次文字
+  static const nightInkSecondary = Color(0xFFA8ADB8);
+
+  /// 深色页三级文字 / 歌词次级、弱化内容
+  static const nightInkTertiary = Color(0xFF6B7280);
+
+  /// 深色页禁用 / 极弱文字
+  static const nightInkDisabled = Color(0xFF454A57);
+
+  /// 品牌蓝在暗底上的变体：暗底上原蓝偏暗，提亮一档保证对比
+  static const nightAccent = Color(0xFF6E8BFF);
+
+  /// 深色页遮罩 / 封面投影：40% 黑
+  static const nightScrim = Color(0x66000000);
+
+  /// 深色页「压暗毛玻璃」层：60% night（盖在模糊封面之上）
+  static const nightScrimTonal = Color(0x99101218);
+
+  // ---- onImage 语义族：**叠在封面/模糊背景图之上**的文字与线 ----
+  //
+  // 播放页背景取自封面的模糊色，亮度不可控（可能是纯黑夜，也可能是亮蓝）。
+  // 这类前景**不能用不透明灰**：灰在亮背景上对比度会掉到 1.5:1 直接糊掉。
+  // 统一用近白 + 固定 alpha，靠透明度阶梯表达层级，任何底色都能读。
+  // （对应关系：72% ≈ 旧 nightInkSecondary 的观感，但自适应背景。）
+
+  /// 次级文字（歌手名、说明、单行歌词）
+  static const nightInkOnImage = Color(0xB8F4F5F7);
+
+  /// 辅助文字（进度时间、无歌词提示）
+  static const nightInkOnImageMuted = Color(0x99F4F5F7);
+
+  /// 弱化文字（占位、极次要说明）
+  static const nightInkOnImageFaint = Color(0x8CF4F5F7);
+
+  /// 进度槽 / 分割线（近白 22%）
+  static const nightOnImageTrack = Color(0x38F4F5F7);
+
+  /// 描边（近白 30%）
+  static const nightOnImageBorder = Color(0x4DF4F5F7);
 }
 
 /// 字号阶梯：全页最多四种（28 / 20 / 15 / 12）。

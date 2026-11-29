@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../utils/responsive.dart';
+import '../theme/app_theme.dart';
 
 /// 导航目的地。
 class NavDestination {
@@ -31,7 +32,7 @@ class ResponsiveScaffold extends StatelessWidget {
     required this.body,
     this.bottomBar,
     this.playerBar,
-    this.backgroundColor = const Color(0xFFF1F2F4),
+    this.backgroundColor = AppColors.canvas,
     this.extendBody = true,
   });
 

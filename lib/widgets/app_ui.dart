@@ -86,7 +86,7 @@ class _TextAction extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.pill),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -229,7 +229,7 @@ class AppTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 3),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -349,10 +349,10 @@ class AppListTile extends StatelessWidget {
                 ),
               ),
               if (trailing != null) ...[
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpace.sm),
                 trailing!,
               ] else if (showChevron) ...[
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpace.xs),
                 const Icon(
                   Icons.chevron_right_rounded,
                   size: 20,
@@ -422,7 +422,7 @@ class AppEmptyState extends StatelessWidget {
                 onPressed: onAction,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(0, 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpace.xl),
                 ),
                 child: Text(actionLabel!),
               ),
@@ -441,7 +441,7 @@ class AppSkeleton extends StatelessWidget {
     required this.width,
     required this.height,
     this.radius = 8,
-    this.color = const Color(0xFFEDEDE9),
+    this.color = AppColors.surfaceMuted, // 封面占位底
   });
 
   final double width;
@@ -496,7 +496,7 @@ class AppPageHeader extends StatelessWidget {
               children: [
                 Text(title, style: AppType.display),
                 if (subtitle != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpace.xs),
                   Text(subtitle!, style: AppType.caption),
                 ],
               ],

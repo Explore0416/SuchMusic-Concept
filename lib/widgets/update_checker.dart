@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../app_keys.dart';
 import '../services/update_service.dart';
+import '../theme/app_theme.dart';
 import 'design_dialog.dart';
 
 /// 应用更新检查器：请求远端版本信息 → 比对 → 更新弹窗 → 下载 → 调起安装
@@ -88,8 +89,8 @@ class UpdateChecker {
                   Text(
                     '本次为强制更新，需完成更新后才能继续使用',
                     style: TextStyle(
-                      fontSize: 12.5 * s,
-                      color: const Color(0xFFE02020),
+                      fontSize: 12 * s,
+                      color: AppColors.danger,
                     ),
                   ),
                 ],
@@ -175,14 +176,14 @@ class UpdateChecker {
                 Text(
                   routeText,
                   style: TextStyle(
-                      fontSize: 12.5 * s, color: DesignDialog.confirmBlue),
+                      fontSize: 12 * s, color: DesignDialog.confirmBlue),
                 ),
                 SizedBox(height: 12 * s),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(3 * s),
                   child: LinearProgressIndicator(
                     value: progress > 0 ? progress : null,
-                    backgroundColor: const Color(0xFFE8E8E8),
+                    backgroundColor: AppColors.surfaceMuted,
                     color: DesignDialog.confirmBlue,
                     minHeight: 6 * s,
                   ),
@@ -307,7 +308,7 @@ class UpdateChecker {
               Text(
                 'v$version 已下载完成，是否立即安装？',
                 style: TextStyle(
-                  fontSize: 14 * s,
+                  fontSize: 15 * s,
                   color: DesignDialog.contentGray,
                   height: 1.6,
                 ),

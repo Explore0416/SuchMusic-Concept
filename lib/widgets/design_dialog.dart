@@ -28,7 +28,7 @@ class DesignDialog {
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: EdgeInsets.symmetric(horizontal: 38 * k, vertical: 24),
+      insetPadding: EdgeInsets.symmetric(horizontal: 38 * k, vertical: AppSpace.xxl),
       child: child,
     );
   }
@@ -97,7 +97,7 @@ class DesignDialog {
         child: Text(
           text,
           style: AppType.body.copyWith(
-            color: Colors.white,
+            color: AppColors.surface,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -115,7 +115,7 @@ class DesignDialog {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: AppSpace.md),
         child: Text(text, style: AppType.body.copyWith(color: cancelGray)),
       ),
     );
@@ -316,6 +316,7 @@ class _DesignToastOverlay extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: AppType.body.copyWith(
+                        // onDark：深色胶囊上的文字
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
                       ),

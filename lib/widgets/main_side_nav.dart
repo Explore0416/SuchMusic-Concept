@@ -133,7 +133,7 @@ class MainSideNav extends StatelessWidget {
   ) {
     final active = i == index;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.md, vertical: 2),
       child: Material(
         color: active ? AppColors.surface : Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.row),
@@ -157,7 +157,7 @@ class MainSideNav extends StatelessWidget {
                   size: 22,
                   color: active ? AppColors.ink : AppColors.inkTertiary,
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpace.md),
                 Text(
                   item.label,
                   style: TextStyle(

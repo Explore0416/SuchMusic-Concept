@@ -382,7 +382,7 @@ class _HomePageState extends State<HomePage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(_greeting(), style: AppType.display),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpace.xs),
           Text(_today(), style: AppType.caption),
         ],
       ),
@@ -423,15 +423,16 @@ class _HomePageState extends State<HomePage> {
             else
               const _HeroFallback(),
             // 下压渐变，保证白色文字在任何封面上都可读
+            // （图片压暗 scrim：纯黑透明度阶梯，非语义色，保留写法）
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0x33000000),
-                    Color(0x14000000),
-                    Color(0xB3000000),
+                    Color(0x33000000), // scrim: 20% 黑
+                    Color(0x14000000), // scrim: 8% 黑
+                    Color(0xB3000000), // scrim: 70% 黑
                   ],
                   stops: [0, 0.45, 1],
                 ),
@@ -446,10 +447,11 @@ class _HomePageState extends State<HomePage> {
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.16),
+                  // 图片上的玻璃徽章：nightInk 低透明度描边语义
+                  color: AppColors.nightInk.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(AppRadius.pill),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.24),
+                    color: AppColors.nightInk.withValues(alpha: 0.24),
                     width: 0.7,
                   ),
                 ),
@@ -459,7 +461,7 @@ class _HomePageState extends State<HomePage> {
                     fontSize: 12,
                     height: 1.1,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.nightInk, // 图片上的徽章文字：近白墨色
                   ),
                 ),
               ),
@@ -483,10 +485,10 @@ class _HomePageState extends State<HomePage> {
                             height: 1.2,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.3,
-                            color: Colors.white,
+                            color: AppColors.nightInk, // 图片标题：近白墨色
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: AppSpace.xs),
                         Text(
                           _fmFirstSong?.name ?? '根据你的口味实时更新',
                           maxLines: 1,
@@ -494,17 +496,18 @@ class _HomePageState extends State<HomePage> {
                           style: const TextStyle(
                             fontSize: 12,
                             height: 1.3,
-                            color: Color(0xCCFFFFFF),
+                            color: AppColors.nightInkOnImage,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpace.md),
                   Container(
                     width: 52,
                     height: 52,
                     decoration: const BoxDecoration(
+                      // 主行动按钮：白底墨图标，与播放页播放键同语义
                       color: Colors.white,
                       shape: BoxShape.circle,
                     ),
@@ -827,12 +830,12 @@ class _HeroFallback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const DecoratedBox(
-      decoration: BoxDecoration(
+    return DecoratedBox(
+      decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF1B2130), Color(0xFF0E1016)],
+          colors: [AppColors.nightSurfaceRaised, AppColors.nightCanvas],
         ),
       ),
       child: Stack(
@@ -840,12 +843,19 @@ class _HeroFallback extends StatelessWidget {
           Positioned(
             right: -40,
             top: -60,
-            child: _GlowDot(size: 220, color: Color(0x552F5BFF)),
+            // 品牌蓝 / rose 的氛围光斑：语义色的低透明度变体
+            child: _GlowDot(
+              size: 220,
+              color: AppColors.brand.withValues(alpha: 0.33),
+            ),
           ),
           Positioned(
             left: -30,
             bottom: -70,
-            child: _GlowDot(size: 180, color: Color(0x33F1546B)),
+            child: _GlowDot(
+              size: 180,
+              color: AppColors.rose.withValues(alpha: 0.2),
+            ),
           ),
         ],
       ),
@@ -952,7 +962,7 @@ class _SongCoverImageState extends State<_SongCoverImage> {
       return SizedBox(
         width: widget.width,
         height: widget.height,
-        child: const ColoredBox(color: Color(0xFFEDEDE9)),
+        child: const ColoredBox(color: AppColors.surfaceMuted),
       );
     }
     if (_imageBytes != null) {
@@ -967,7 +977,7 @@ class _SongCoverImageState extends State<_SongCoverImage> {
     return Container(
       width: widget.width,
       height: widget.height,
-      color: const Color(0xFFEDEDE9),
+      color: AppColors.surfaceMuted,
       child: Icon(
         Icons.music_note_rounded,
         color: AppColors.inkTertiary,

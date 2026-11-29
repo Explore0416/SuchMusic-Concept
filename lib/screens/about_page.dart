@@ -75,21 +75,21 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
           const Positioned.fill(child: ColoredBox(color: AppColors.canvas)),
           _blob(
             _blobCtrls[0],
-            color: const Color(0x402F84FE), // 主题蓝
+            color: AppColors.brand.withValues(alpha: 0.25), // 主题蓝光斑
             diameter: w * 1.35,
             from: Offset(-w * 0.25, -h * 0.30),
             to: Offset(w * 0.45, h * 0.10),
           ),
           _blob(
             _blobCtrls[1],
-            color: const Color(0x3816CDFF), // Logo 浅蓝
+            color: AppColors.nightAccent.withValues(alpha: 0.22), // Logo 浅蓝光斑
             diameter: w * 1.50,
             from: Offset(w * 0.10, h * 0.35),
             to: Offset(-w * 0.40, h * 0.02),
           ),
           _blob(
             _blobCtrls[2],
-            color: const Color(0x309CC5FF), // 主题蓝混白
+            color: AppColors.brandSoft.withValues(alpha: 0.19), // 蓝混白光斑
             diameter: w * 1.25,
             from: Offset(w * 0.30, h * 0.50),
             to: Offset(w * 0.55, h * 0.05),
@@ -168,7 +168,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                         width: logoWidth,
                         fit: BoxFit.contain,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpace.md),
                       // 版本 + 概念版徽章同一行：视觉重量与原版一致，但表明这是概念版
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -192,7 +192,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                         margin: EdgeInsets.symmetric(horizontal: cardMargin),
                         padding: const EdgeInsets.symmetric(
                           horizontal: 18,
-                          vertical: 8,
+                          vertical: AppSpace.sm,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
@@ -253,12 +253,12 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                   child: GestureDetector(
                     onTap: () => Navigator.pop(context),
                     behavior: HitTestBehavior.opaque,
-                    child: const Padding(
+                      child: Padding(
                       padding: EdgeInsets.all(10),
                       child: Icon(
                         Icons.arrow_back_ios_new,
                         size: 20,
-                        color: Color(0xFF333333),
+                        color: AppColors.ink,
                       ),
                     ),
                   ),
@@ -279,7 +279,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
     '开发者们',
   ];
 
-  static const Color _themeBlue = Color(0xFF2F84FE);
+  // 主题蓝统一走 AppColors.brand（旧 _themeBlue 常量已移除）
 
   Widget _buildMenuRow(String title, {VoidCallback? onTap}) {
     return GestureDetector(
@@ -330,7 +330,10 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('我知道了', style: TextStyle(color: _themeBlue)),
+            child: const Text(
+              '我知道了',
+              style: TextStyle(color: AppColors.brand),
+            ),
           ),
         ],
       ),
@@ -397,13 +400,16 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                 style: TextStyle(
                   fontSize: fontSize,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF2F84FE),
+                  color: AppColors.brand,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpace.sm),
               Text(
                 dev.role,
-                style: const TextStyle(fontSize: 12, color: Color(0xFF999999)),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.inkTertiary,
+                ),
               ),
             ],
           ),
@@ -428,8 +434,8 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
       isScrollControlled: false,
       builder: (ctx) => Container(
         decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
         ),
         child: SafeArea(
           top: false,
@@ -441,7 +447,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE0E0E0),
+                  color: AppColors.hairline,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -449,17 +455,17 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
               const Text(
                 '官方社群',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF333333),
+                  color: AppColors.ink,
                 ),
               ),
               const SizedBox(height: 6),
               const Text(
                 '请选择要加入的群',
-                style: TextStyle(fontSize: 12, color: Color(0xFF999999)),
+                style: TextStyle(fontSize: 12, color: AppColors.inkTertiary),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpace.md),
               _buildCommunityTile(
                 title: '原版 · Such 交流群',
                 subtitle: '群号 $kQQGroupNumber',
@@ -468,7 +474,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                   _openContact();
                 },
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpace.sm),
               _buildCommunityTile(
                 title: '二开 · 闪电科技团队官方交流群',
                 subtitle: '点击链接加入群聊',
@@ -477,7 +483,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                   _openTeamGroup();
                 },
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpace.sm),
               GestureDetector(
                 onTap: () => Navigator.of(ctx).pop(),
                 behavior: HitTestBehavior.opaque,
@@ -493,7 +499,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                   ),
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpace.xs),
             ],
           ),
         ),
@@ -511,10 +517,10 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
       behavior: HitTestBehavior.opaque,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 15),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
         decoration: BoxDecoration(
-          color: const Color(0xFFF5F6F8),
-          borderRadius: BorderRadius.circular(13),
+          color: AppColors.surfaceMuted,
+          borderRadius: BorderRadius.circular(AppRadius.row),
         ),
         child: Row(
           children: [
@@ -531,13 +537,17 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF999999),
+                      color: AppColors.inkTertiary,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, size: 20, color: Color(0xFFCCCCCC)),
+            const Icon(
+              Icons.chevron_right,
+              size: 20,
+              color: AppColors.inkDisabled,
+            ),
           ],
         ),
       ),
@@ -583,7 +593,10 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('取消', style: TextStyle(color: Color(0xFF999999))),
+            child: const Text(
+              '取消',
+              style: TextStyle(color: AppColors.inkTertiary),
+            ),
           ),
           TextButton(
             onPressed: () {
@@ -595,7 +608,10 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
             },
             child: const Text(
               '复制群号',
-              style: TextStyle(color: _themeBlue, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                color: AppColors.brand,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

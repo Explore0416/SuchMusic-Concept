@@ -145,7 +145,7 @@ class _SongPickerPageState extends State<SongPickerPage> {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpace.lg,
-            vertical: 12,
+            vertical: AppSpace.md,
           ),
           child: Row(
             children: [

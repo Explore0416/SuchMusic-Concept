@@ -390,7 +390,7 @@ class _SearchPageState extends State<SearchPage> {
       ),
       itemCount: 8,
       itemBuilder: (context, index) => const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
+        padding: EdgeInsets.symmetric(vertical: AppSpace.sm),
         child: Row(
           children: [
             AppSkeleton(width: 48, height: 48, radius: 12),
@@ -675,7 +675,7 @@ class _SearchPageState extends State<SearchPage> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
-                  vertical: 8,
+                  vertical: AppSpace.sm,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -685,7 +685,7 @@ class _SearchPageState extends State<SearchPage> {
                       size: 16,
                       color: AppColors.brand,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppSpace.xs),
                     Text(
                       '播放全部',
                       style: AppType.captionStrong.copyWith(
@@ -713,7 +713,7 @@ class _SearchPageState extends State<SearchPage> {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.row),
                 child: SizedBox(
                   width: 48,
                   height: 48,
@@ -891,21 +891,21 @@ class _SongCoverImageState extends State<_SongCoverImage>
         return Stack(
           fit: StackFit.expand,
           children: [
-            const ColoredBox(color: Color(0xFFEDEDE9)),
+            const ColoredBox(color: AppColors.surfaceMuted),
             Positioned(
               left: -52 + 104 * _shimmerController.value,
               top: 0,
               bottom: 0,
               width: 52,
-              child: const DecoratedBox(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                     colors: [
-                      Color(0x00EDEDE9),
-                      Color(0x99FFFFFF),
-                      Color(0x00EDEDE9),
+                      AppColors.surfaceMuted.withValues(alpha: 0),
+                      AppColors.nightInk.withValues(alpha: 0.6),
+                      AppColors.surfaceMuted.withValues(alpha: 0),
                     ],
                   ),
                 ),

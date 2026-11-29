@@ -178,7 +178,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
         systemNavigationBarContrastEnforced: false,
       ),
       child: Scaffold(
-        backgroundColor: const Color(0xFF14161D),
+        backgroundColor: AppColors.night,
         body: Stack(
           children: [
             Positioned.fill(child: _buildBlurredBackground()),
@@ -207,7 +207,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF232838), Color(0xFF14161D)],
+            colors: [AppColors.nightSurfaceRaised, AppColors.night],
           ),
         ),
       );
@@ -219,7 +219,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
         ClipRect(
           child: BackdropFilter(
             filter: ui.ImageFilter.blur(sigmaX: 36, sigmaY: 36),
-            child: const ColoredBox(color: Color(0x9914161D)),
+            child: const ColoredBox(color: AppColors.nightScrimTonal),
           ),
         ),
       ],
@@ -243,7 +243,8 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
           const Spacer(),
           AppTag(
             text: widget.isDaily ? '每日推荐' : widget.playlist.source.label,
-            color: Colors.white,
+            color: AppColors.nightInk,
+            // 深色页上的半透明标签底：亮色描边语义，保留白色透明度写法
             background: Colors.white.withValues(alpha: 0.24),
           ),
         ],
@@ -259,12 +260,13 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
       width: 44,
       height: 44,
       child: Material(
-        color: Colors.white.withValues(alpha: 0.12),
+        // 玻璃按钮：nightInk 低透明度底（深色页毛玻璃语义）
+        color: AppColors.nightInk.withValues(alpha: 0.12),
         shape: const CircleBorder(),
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),
-          child: Icon(icon, size: 18, color: Colors.white),
+          child: Icon(icon, size: 18, color: AppColors.nightInk),
         ),
       ),
     );
@@ -297,7 +299,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
                     Text(
                       widget.playlist.name,
                       style: AppType.title.copyWith(
-                        color: Colors.white,
+                        color: AppColors.nightInk,
                         height: 1.26,
                       ),
                       maxLines: 2,
@@ -307,7 +309,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
                     Text(
                       _loading ? '正在加载…' : (count > 0 ? '$count 首' : '空歌单'),
                       style: AppType.caption.copyWith(
-                        color: Colors.white.withValues(alpha: 0.72),
+                        color: AppColors.nightInkOnImage,
                       ),
                     ),
                   ],
@@ -322,10 +324,13 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
             child: FilledButton(
               onPressed: _songs.isEmpty ? null : _playAll,
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: AppColors.ink,
-                disabledBackgroundColor: Colors.white.withValues(alpha: 0.3),
-                disabledForegroundColor: Colors.white70,
+                // 深色页主行动按钮：nightInk 底 + 墨色前景（与播放页一致）
+                backgroundColor: AppColors.nightInk,
+                foregroundColor: AppColors.night,
+                disabledBackgroundColor: AppColors.nightInk.withValues(
+                  alpha: 0.3,
+                ),
+                disabledForegroundColor: AppColors.nightInkSecondary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.row),
                 ),
@@ -353,7 +358,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
         borderRadius: BorderRadius.circular(AppRadius.card),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x40000000),
+            color: AppColors.nightScrim,
             blurRadius: 24,
             offset: Offset(0, 10),
           ),
@@ -364,11 +369,11 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
         child: _coverBytes != null
             ? Image.memory(_coverBytes!, fit: BoxFit.cover)
             : const ColoredBox(
-                color: Color(0xFF2A2F3C),
+                color: AppColors.nightSurfaceRaised,
                 child: Icon(
                   Icons.album_rounded,
                   size: 36,
-                  color: Colors.white24,
+                  color: AppColors.nightInkDisabled,
                 ),
               ),
       ),

@@ -8,6 +8,7 @@ import '../services/audio_player_service.dart';
 import '../services/kgm_decoder.dart';
 import '../services/local_music_service.dart';
 import '../utils/responsive.dart';
+import '../theme/app_theme.dart';
 import '../widgets/design_dialog.dart';
 
 /// 本地音乐页。
@@ -249,7 +250,7 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
     final topPadding = MediaQuery.of(context).padding.top;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF1F2F4),
+      backgroundColor: AppColors.canvas,
       body: Column(
         children: [
           _buildNavBar(s, topPadding),
@@ -261,7 +262,7 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                       height: 26,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.4,
-                        color: Color(0xFF2F84FE),
+                        color: AppColors.brand,
                       ),
                     ),
                   )
@@ -296,7 +297,7 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
   Widget _buildNavBar(double s, double topPadding) {
     return Container(
       padding: EdgeInsets.only(top: topPadding),
-      color: Colors.white,
+      color: AppColors.surface,
       child: SizedBox(
         height: 44 * s,
         child: Stack(
@@ -311,10 +312,11 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                 child: Row(
                   children: [
                     const Icon(Icons.arrow_back_ios_new,
-                        size: 20, color: Colors.black),
+                        size: 20, color: AppColors.ink),
                     SizedBox(width: 8 * s - 3),
                     Text('返回',
-                        style: TextStyle(color: Colors.black, fontSize: 14 * s)),
+                        style: TextStyle(
+                            color: AppColors.ink, fontSize: 15 * s)),
                   ],
                 ),
               ),
@@ -323,8 +325,8 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
               child: Text(
                 '本地音乐',
                 style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 17.5 * s,
+                  color: AppColors.ink,
+                  fontSize: 20 * s,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -340,7 +342,7 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                 },
                 behavior: HitTestBehavior.opaque,
                 child: Icon(Icons.refresh_rounded,
-                    size: 22 * s, color: const Color(0xFF333333)),
+                    size: 22 * s, color: AppColors.ink),
               ),
             ),
           ],
@@ -362,7 +364,8 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
         Expanded(
           child: Text(
             text,
-            style: TextStyle(fontSize: 13 * s, color: const Color(0xFF838383)),
+            style: TextStyle(
+                fontSize: 12 * s, color: AppColors.inkSecondary),
           ),
         ),
         if (total > 0)
@@ -372,18 +375,18 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 14 * s, vertical: 6 * s),
               decoration: BoxDecoration(
-                color: const Color(0xFF2F84FE),
-                borderRadius: BorderRadius.circular(16 * s),
+                color: AppColors.brand,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
               ),
               child: Row(
                 children: [
                   Icon(Icons.play_arrow_rounded,
-                      size: 17 * s, color: Colors.white),
+                      size: 17 * s, color: Colors.white), // onBrand：主行动按钮
                   SizedBox(width: 2 * s),
                   Text('播放全部',
                       style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12.5 * s,
+                        color: Colors.white, // onBrand：主行动按钮
+                        fontSize: 12 * s,
                         fontWeight: FontWeight.w500,
                       )),
                 ],
@@ -398,8 +401,9 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
     return Container(
       padding: EdgeInsets.all(14 * s),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10 * s),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        boxShadow: AppShadow.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,12 +411,12 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
           Row(
             children: [
               Icon(Icons.lock_outline_rounded,
-                  size: 17 * s, color: const Color(0xFF2F84FE)),
+                  size: 17 * s, color: AppColors.brand),
               SizedBox(width: 6 * s),
               Text('解锁 .kgm 等加密格式',
                   style: TextStyle(
-                    fontSize: 14 * s,
-                    color: const Color(0xFF333333),
+                    fontSize: 15 * s,
+                    color: AppColors.ink,
                     fontWeight: FontWeight.w500,
                   )),
             ],
@@ -424,7 +428,7 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
             style: TextStyle(
               fontSize: 12 * s,
               height: 1.45,
-              color: const Color(0xFF838383),
+              color: AppColors.inkSecondary,
             ),
           ),
           SizedBox(height: 10 * s),
@@ -437,13 +441,13 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                 padding:
                     EdgeInsets.symmetric(horizontal: 14 * s, vertical: 7 * s),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF2FF),
-                  borderRadius: BorderRadius.circular(15 * s),
+                  color: AppColors.brandSoft,
+                  borderRadius: BorderRadius.circular(AppRadius.row),
                 ),
                 child: Text('去授权',
                     style: TextStyle(
-                      color: const Color(0xFF2F84FE),
-                      fontSize: 12.5 * s,
+                      color: AppColors.brand,
+                      fontSize: 12 * s,
                       fontWeight: FontWeight.w500,
                     )),
               ),
@@ -460,16 +464,18 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
       child: Column(
         children: [
           Icon(Icons.music_note_outlined,
-              size: 46 * s, color: const Color(0xFFCCCCCC)),
+              size: 46 * s, color: AppColors.inkDisabled),
           SizedBox(height: 12 * s),
           Text(
             _result.audioPermission ? '设备上暂无可播放的音频' : '需要「音乐和音频」权限才能扫描',
-            style: TextStyle(fontSize: 14 * s, color: const Color(0xFF838383)),
+            style: TextStyle(
+                fontSize: 15 * s, color: AppColors.inkSecondary),
           ),
           SizedBox(height: 6 * s),
           Text(
             '点右上角刷新可重新申请权限',
-            style: TextStyle(fontSize: 12 * s, color: const Color(0xFFAAAAAA)),
+            style: TextStyle(
+                fontSize: 12 * s, color: AppColors.inkTertiary),
           ),
         ],
       ),
@@ -496,8 +502,9 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12 * s, vertical: 10 * s),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10 * s),
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          boxShadow: AppShadow.card,
         ),
         child: Row(
           children: [
@@ -511,13 +518,13 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
                         value: _decodeProgress > 0 ? _decodeProgress : null,
-                        color: const Color(0xFF2F84FE),
+                        color: AppColors.brand,
                       ),
                     )
                   : Text(
                       '${index + 1}',
                       style: TextStyle(
-                          fontSize: 13 * s, color: const Color(0xFFBBBBBB)),
+                          fontSize: 12 * s, color: AppColors.inkDisabled),
                     ),
             ),
             // 封面占位（与首页/歌单一致的薄荷色块 + 音符）
@@ -525,11 +532,11 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
               width: 40 * s,
               height: 40 * s,
               decoration: BoxDecoration(
-                color: const Color(0xFFEAF2FF),
+                color: AppColors.brandSoft,
                 borderRadius: BorderRadius.circular(8 * s),
               ),
               child: Icon(Icons.music_note_rounded,
-                  size: 21 * s, color: const Color(0xFF2F84FE)),
+                  size: 21 * s, color: AppColors.brand),
             ),
             SizedBox(width: 10 * s),
             Expanded(
@@ -541,8 +548,8 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14.5 * s,
-                      color: const Color(0xFF333333),
+                      fontSize: 15 * s,
+                      color: AppColors.ink,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -555,8 +562,8 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              fontSize: 11.5 * s,
-                              color: const Color(0xFF838383)),
+                              fontSize: 12 * s,
+                              color: AppColors.inkSecondary),
                         ),
                       ),
                       SizedBox(width: 6 * s),
@@ -569,7 +576,8 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
             SizedBox(width: 8 * s),
             Text(
               t.durationLabel,
-              style: TextStyle(fontSize: 11.5 * s, color: const Color(0xFFAAAAAA)),
+              style: TextStyle(
+                  fontSize: 12 * s, color: AppColors.inkTertiary),
             ),
           ],
         ),
@@ -582,7 +590,8 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 5 * s, vertical: 1 * s),
       decoration: BoxDecoration(
-        color: isKgm ? const Color(0xFFFFF3E6) : const Color(0xFFF2F3F5),
+        // KGM 加密格式用 warning 语义色提示，普通格式走中性色
+        color: isKgm ? AppColors.warningSoft : AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(4 * s),
       ),
       child: Text(
@@ -591,7 +600,7 @@ class _LocalMusicPageState extends State<LocalMusicPage> {
           fontSize: 9.5 * s,
           height: 1.2,
           fontWeight: FontWeight.w500,
-          color: isKgm ? const Color(0xFFE08A2E) : const Color(0xFF9A9A9A),
+          color: isKgm ? AppColors.warning : AppColors.inkTertiary,
         ),
       ),
     );

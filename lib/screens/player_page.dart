@@ -176,7 +176,7 @@ class _PlayerPageState extends State<PlayerPage> {
         systemNavigationBarContrastEnforced: false,
       ),
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: AppColors.night,
         body: Stack(
           fit: StackFit.expand,
           children: [
@@ -251,7 +251,7 @@ class _PlayerPageState extends State<PlayerPage> {
           offset: const Offset(0, -12),
           child: _buildActionRow(),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSpace.xl),
       ],
     );
   }
@@ -294,7 +294,7 @@ class _PlayerPageState extends State<PlayerPage> {
               Expanded(
                 flex: 52,
                 child: Padding(
-                  padding: const EdgeInsets.only(right: 12),
+                  padding: const EdgeInsets.only(right: AppSpace.md),
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final vh = constraints.maxHeight;
@@ -319,7 +319,7 @@ class _PlayerPageState extends State<PlayerPage> {
             ],
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpace.sm),
       ],
     );
   }
@@ -371,7 +371,7 @@ class _PlayerPageState extends State<PlayerPage> {
         child: AspectRatio(
           aspectRatio: 1,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppRadius.row),
             child: _coverImageFill(),
           ),
         ),
@@ -383,7 +383,7 @@ class _PlayerPageState extends State<PlayerPage> {
   Widget _buildSplitLeftFull() {
     return Column(
       children: [
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpace.sm),
         Expanded(child: _buildSplitCover(maxHeight: Responsive.coverMaxSide)),
         const SizedBox(height: 14),
         // 与上方封面（Center 居中）对齐：歌名/歌手/爱心同样居中
@@ -393,9 +393,9 @@ class _PlayerPageState extends State<PlayerPage> {
         ),
         const SizedBox(height: 10),
         const ProgressBar(),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpace.sm),
         _buildSplitTransport(),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpace.sm),
       ],
     );
   }
@@ -415,7 +415,7 @@ class _PlayerPageState extends State<PlayerPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
             _buildSplitCover(maxHeight: coverSide),
             const SizedBox(height: 10),
             SizedBox(
@@ -426,11 +426,11 @@ class _PlayerPageState extends State<PlayerPage> {
                 titleSize: 17,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpace.sm),
             const ProgressBar(),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
             _buildSplitTransport(),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
           ],
         ),
       ),
@@ -458,11 +458,11 @@ class _PlayerPageState extends State<PlayerPage> {
                 titleGap: 2,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpace.sm),
             const ProgressBar(),
             const SizedBox(height: 6),
             _buildSplitTransport(),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
           ],
         ),
       ),
@@ -497,10 +497,10 @@ class _PlayerPageState extends State<PlayerPage> {
         fit: StackFit.expand,
         children: [
           ColoredBox(
-            color: const Color(0xFF1A1A2E),
+            color: AppColors.nightSurfaceRaised,
             child: ImageFiltered(imageFilter: blur, child: image),
           ),
-          ColoredBox(color: Colors.black.withValues(alpha: 0.4)),
+          ColoredBox(color: AppColors.nightScrim),
         ],
       ),
     );
@@ -525,7 +525,7 @@ class _PlayerPageState extends State<PlayerPage> {
                   height: 1.1,
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0.2,
-                  color: Color(0x9EFFFFFF),
+                  color: AppColors.nightInkOnImage,
                 ),
               ),
             ),
@@ -541,7 +541,7 @@ class _PlayerPageState extends State<PlayerPage> {
                 icon: const Icon(
                   Icons.keyboard_arrow_down_rounded,
                   size: 26,
-                  color: Colors.white,
+                  color: AppColors.nightInk, // 深色页主图标：近白墨色
                 ),
               ),
             ),
@@ -569,11 +569,11 @@ class _PlayerPageState extends State<PlayerPage> {
                     icon: const Icon(
                       Icons.graphic_eq_rounded,
                       size: 22,
-                      color: Colors.white,
+                      color: AppColors.nightInk, // 深色页主图标：近白墨色
                     ),
                   ),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSpace.xs),
               ],
             ),
           ),
@@ -587,10 +587,11 @@ class _PlayerPageState extends State<PlayerPage> {
     final label = _audioPlayer.currentSong?.source.label;
     if (label == null || label.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.only(right: AppSpace.sm),
       child: AppTag(
         text: label,
-        color: Colors.white,
+        color: AppColors.nightInk,
+        // 深色页上的半透明标签底：亮色描边语义，保留白色透明度写法
         background: Colors.white.withValues(alpha: 0.18),
       ),
     );
@@ -647,10 +648,10 @@ class _PlayerPageState extends State<PlayerPage> {
                       width: coverSize,
                       height: coverSize,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(AppRadius.hero),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.4),
+                            color: AppColors.nightScrim,
                             blurRadius: 30,
                             spreadRadius: 20,
                             offset: const Offset(0, 5),
@@ -658,7 +659,7 @@ class _PlayerPageState extends State<PlayerPage> {
                         ],
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(AppRadius.hero),
                         child: _coverImage(coverSize),
                       ),
                     ),
@@ -726,7 +727,7 @@ class _PlayerPageState extends State<PlayerPage> {
             fit: BoxFit.cover,
           )
         : Container(
-            color: const Color(0xFF1A1A2E),
+            color: AppColors.nightSurfaceRaised,
             child: Image.asset(
               'assets/images/Such_Music_Logo.png',
               fit: BoxFit.contain,
@@ -736,11 +737,11 @@ class _PlayerPageState extends State<PlayerPage> {
 
   Widget _buildDefaultCover(double size) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(AppRadius.row),
       child: Container(
         width: size,
         height: size,
-        color: const Color(0xFF1A1A2E),
+        color: AppColors.nightSurfaceRaised,
         child: Image.asset(
           'assets/images/Such_Music_Logo.png',
           width: size,
@@ -782,10 +783,10 @@ class _PlayerPageState extends State<PlayerPage> {
               fontSize: titleSize,
               height: 1.3,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: AppColors.nightInk, // 深色页主文字：近白墨色
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpace.xs),
           Text(
             '快去挑一首喜欢的歌吧',
             maxLines: 1,
@@ -793,7 +794,7 @@ class _PlayerPageState extends State<PlayerPage> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 12,
-              color: Colors.white.withValues(alpha: 0.7),
+              color: AppColors.nightInkOnImage, // 叠图次级文字：近白半透
             ),
           ),
         ],
@@ -825,7 +826,7 @@ class _PlayerPageState extends State<PlayerPage> {
                       height: 1.25,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.2,
-                      color: Colors.white,
+                      color: AppColors.nightInk, // 深色页主文字：近白墨色
                     ),
                   ),
                   SizedBox(height: titleGap),
@@ -835,19 +836,19 @@ class _PlayerPageState extends State<PlayerPage> {
                     textAlign: textAlign,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
-                      color: Colors.white.withValues(alpha: 0.7),
+                      color: AppColors.nightInkOnImage, // 叠图次级文字：近白半透
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpace.sm),
             _LikeButton(song: song),
           ],
         ),
-        if (!collapsed) ...[const SizedBox(height: 8), const LyricDisplay()],
+        if (!collapsed) ...[const SizedBox(height: AppSpace.sm), const LyricDisplay()],
       ],
     );
     if (collapsed) return child;
@@ -1126,7 +1127,7 @@ class _PlayerPageState extends State<PlayerPage> {
                   width: 24,
                   height: 24,
                   colorFilter: const ColorFilter.mode(
-                    Colors.white,
+                    AppColors.nightInk, // 深色页控制图标：近白墨色
                     BlendMode.srcIn,
                   ),
                 ),
@@ -1165,7 +1166,7 @@ class _PlayerPageState extends State<PlayerPage> {
                         width: 24,
                         height: 24,
                         colorFilter: const ColorFilter.mode(
-                          Colors.white,
+                          AppColors.nightInk, // 深色页控制图标：近白墨色
                           BlendMode.srcIn,
                         ),
                       ),
@@ -1184,7 +1185,7 @@ class _PlayerPageState extends State<PlayerPage> {
               width: 32,
               height: 32,
               colorFilter: const ColorFilter.mode(
-                Colors.white,
+                AppColors.nightInk, // 深色页控制图标：近白墨色
                 BlendMode.srcIn,
               ),
             ),
@@ -1196,6 +1197,7 @@ class _PlayerPageState extends State<PlayerPage> {
         height: 68,
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
+          // 深色页主行动按钮：白底墨图标是播放页核心视觉，保留纯白
           color: Colors.white,
         ),
         child: IconButton(
@@ -1204,7 +1206,7 @@ class _PlayerPageState extends State<PlayerPage> {
           icon: Icon(
             _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
             size: 36,
-            color: const Color(0xFF15171C),
+            color: AppColors.ink,
           ),
         ),
       ),
@@ -1215,7 +1217,10 @@ class _PlayerPageState extends State<PlayerPage> {
             'assets/images/svg/Next.svg',
             width: 32,
             height: 32,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(
+              AppColors.nightInk, // 深色页控制图标：近白墨色
+              BlendMode.srcIn,
+            ),
           ),
         ),
       ),
@@ -1228,7 +1233,7 @@ class _PlayerPageState extends State<PlayerPage> {
                   width: 28,
                   height: 28,
                   colorFilter: const ColorFilter.mode(
-                    Colors.white,
+                    AppColors.nightInk, // 深色页控制图标：近白墨色
                     BlendMode.srcIn,
                   ),
                 ),
@@ -1240,7 +1245,7 @@ class _PlayerPageState extends State<PlayerPage> {
                   width: 24,
                   height: 24,
                   colorFilter: const ColorFilter.mode(
-                    Colors.white,
+                    AppColors.nightInk, // 深色页控制图标：近白墨色
                     BlendMode.srcIn,
                   ),
                 ),
@@ -1326,9 +1331,9 @@ class _PlayerPageState extends State<PlayerPage> {
   void _showPlaylistSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
       ),
       builder: (ctx) {
         return StatefulBuilder(
@@ -1339,7 +1344,7 @@ class _PlayerPageState extends State<PlayerPage> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
+                    horizontal: AppSpace.lg,
                     vertical: 14,
                   ),
                   child: Row(
@@ -1348,8 +1353,8 @@ class _PlayerPageState extends State<PlayerPage> {
                       Text(
                         '播放列表 (${playlist.length})',
                         style: const TextStyle(
-                          color: Colors.black87,
-                          fontSize: 16,
+                          color: AppColors.ink,
+                          fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1364,14 +1369,14 @@ class _PlayerPageState extends State<PlayerPage> {
                               },
                               child: const Padding(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
+                                  horizontal: AppSpace.sm,
+                                  vertical: AppSpace.xs,
                                 ),
                                 child: Text(
                                   '清空',
                                   style: TextStyle(
-                                    color: Colors.red,
-                                    fontSize: 14,
+                                    color: AppColors.danger,
+                                    fontSize: 15,
                                   ),
                                 ),
                               ),
@@ -1380,7 +1385,7 @@ class _PlayerPageState extends State<PlayerPage> {
                             onTap: () => Navigator.pop(ctx),
                             child: const Icon(
                               Icons.close,
-                              color: Colors.black54,
+                              color: AppColors.inkSecondary,
                               size: 22,
                             ),
                           ),
@@ -1389,13 +1394,13 @@ class _PlayerPageState extends State<PlayerPage> {
                     ],
                   ),
                 ),
-                const Divider(height: 1, color: Color(0xFFEEEEEE)),
+                const Divider(height: 1, color: AppColors.hairline),
                 Expanded(
                   child: playlist.isEmpty
                       ? const Center(
                           child: Text(
                             '播放列表为空',
-                            style: TextStyle(color: Colors.black38),
+                            style: TextStyle(color: AppColors.inkTertiary),
                           ),
                         )
                       : ListView.builder(
@@ -1407,14 +1412,14 @@ class _PlayerPageState extends State<PlayerPage> {
                               leading: isCurrent
                                   ? const Icon(
                                       Icons.equalizer,
-                                      color: Color(0xFF2F84FE),
+                                      color: AppColors.brand,
                                       size: 22,
                                     )
                                   : Text(
                                       '${index + 1}',
                                       style: TextStyle(
-                                        color: Colors.black38,
-                                        fontSize: 14,
+                                        color: AppColors.inkTertiary,
+                                        fontSize: 15,
                                       ),
                                     ),
                               title: Text(
@@ -1423,9 +1428,9 @@ class _PlayerPageState extends State<PlayerPage> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: isCurrent
-                                      ? const Color(0xFF2F84FE)
-                                      : Colors.black87,
-                                  fontSize: 14,
+                                      ? AppColors.brand
+                                      : AppColors.ink,
+                                  fontSize: 15,
                                   fontWeight: isCurrent
                                       ? FontWeight.w600
                                       : FontWeight.normal,
@@ -1436,7 +1441,7 @@ class _PlayerPageState extends State<PlayerPage> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  color: Colors.black38,
+                                  color: AppColors.inkTertiary,
                                   fontSize: 12,
                                 ),
                               ),
@@ -1450,7 +1455,7 @@ class _PlayerPageState extends State<PlayerPage> {
                                   padding: EdgeInsets.all(6),
                                   child: Icon(
                                     Icons.close,
-                                    color: Colors.black38,
+                                    color: AppColors.inkTertiary,
                                     size: 18,
                                   ),
                                 ),
@@ -1582,7 +1587,7 @@ class _ProgressBarState extends State<ProgressBar> {
                         height: 5,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(2.5),
-                          color: Colors.white24,
+                          color: AppColors.nightOnImageTrack, // 进度槽：近白 22%
                         ),
                       ),
                       Container(
@@ -1590,7 +1595,7 @@ class _ProgressBarState extends State<ProgressBar> {
                         height: 5,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(2.5),
-                          color: Colors.white,
+                          color: AppColors.nightInk, // 进度已播：近白墨色
                         ),
                       ),
                       Positioned(
@@ -1601,7 +1606,7 @@ class _ProgressBarState extends State<ProgressBar> {
                           height: 10,
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white,
+                            color: AppColors.nightInk,
                           ),
                         ),
                       ),
@@ -1609,7 +1614,7 @@ class _ProgressBarState extends State<ProgressBar> {
                   ),
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpace.xs),
               SizedBox(
                 width: barWidth,
                 child: Row(
@@ -1618,14 +1623,14 @@ class _ProgressBarState extends State<ProgressBar> {
                     Text(
                       _formatDuration(_position),
                       style: const TextStyle(
-                        color: Colors.white54,
+                        color: AppColors.nightInkOnImageMuted,
                         fontSize: 12,
                       ),
                     ),
                     Text(
                       _formatDuration(_duration),
                       style: const TextStyle(
-                        color: Colors.white54,
+                        color: AppColors.nightInkOnImageMuted,
                         fontSize: 12,
                       ),
                     ),
@@ -1714,8 +1719,8 @@ class _LyricDisplayState extends State<LyricDisplay> {
           // 与多行歌词同理：显式字体，别让中文掉到引擎默认字体
           style: const TextStyle(
             fontFamily: 'MiSans',
-            fontSize: 16,
-            color: Colors.white54,
+            fontSize: 15,
+            color: AppColors.nightInkOnImage,
           ),
         ),
       ),
@@ -1933,23 +1938,30 @@ class _FullLyricDisplayState extends State<FullLyricDisplay> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.lyrics_outlined, size: 34, color: Colors.white54),
+            const Icon(
+              Icons.lyrics_outlined,
+              size: 34,
+              color: AppColors.nightInkOnImage,
+            ),
             const SizedBox(height: 10),
             const Text(
               '这首歌暂时没有匹配到歌词',
-              style: TextStyle(color: Colors.white70, fontSize: 13),
+              style: TextStyle(
+                color: AppColors.nightInkOnImageMuted,
+                fontSize: 12,
+              ),
             ),
             const SizedBox(height: 14),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: const BorderSide(color: Colors.white38),
+                foregroundColor: AppColors.nightInk,
+                side: const BorderSide(color: AppColors.nightOnImageBorder),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AppRadius.card),
                 ),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+                  horizontal: AppSpace.lg,
+                  vertical: AppSpace.sm,
                 ),
               ),
               onPressed: () async {
@@ -1957,7 +1969,7 @@ class _FullLyricDisplayState extends State<FullLyricDisplay> {
                 if (ok) await AudioPlayerService().reloadLyrics();
               },
               icon: const Icon(Icons.search, size: 16),
-              label: const Text('搜索歌词', style: TextStyle(fontSize: 13)),
+              label: const Text('搜索歌词', style: TextStyle(fontSize: 12)),
             ),
           ],
         ),
@@ -2062,11 +2074,22 @@ class _FullLyricDisplayState extends State<FullLyricDisplay> {
                           fontWeight: isCurrent
                               ? FontWeight.bold
                               : FontWeight.normal,
-                          color: Colors.white,
+                          // 歌词统一用 nightInk（近白）打底，**层级只由外层
+                          // AnimatedOpacity 阶梯表达**（1.0 / 0.6 / 0.35 / 0.15）。
+                          // 这里若再换成 nightInkTertiary 这类不透明灰，就是双重
+                          // 衰减：深色背景下尚可，一旦封面偏亮（背景取封面模糊色）
+                          // 灰色会直接糊进背景，远处歌词不可读。
+                          color: AppColors.nightInk,
                           height: 1.4,
                           shadows: isCurrent
-                              ? const [
-                                  Shadow(color: Colors.white38, blurRadius: 16),
+                              ? [
+                                  // 当前句辉光：nightInk 低透明度晕染
+                                  Shadow(
+                                    color: AppColors.nightInk.withValues(
+                                      alpha: 0.22,
+                                    ),
+                                    blurRadius: 16,
+                                  ),
                                 ]
                               : const [
                                   Shadow(
@@ -2141,7 +2164,7 @@ class _LikeButtonState extends State<_LikeButton>
               child: Icon(
                 liked ? Icons.favorite : Icons.favorite_border,
                 size: 22,
-                color: liked ? const Color(0xFFFF5A7A) : Colors.white70,
+                color: liked ? AppColors.rose : AppColors.nightInkOnImage,
               ),
             ),
           ),
@@ -2216,14 +2239,16 @@ class _ActionButton extends StatelessWidget {
                         child: CircularProgressIndicator(
                           value: progress,
                           strokeWidth: 2,
-                          color: Colors.white.withValues(alpha: 0.9),
-                          backgroundColor: Colors.white.withValues(alpha: 0.18),
+                          color: AppColors.nightInk.withValues(alpha: 0.9),
+                          backgroundColor: AppColors.nightInk.withValues(
+                            alpha: 0.18,
+                          ),
                         ),
                       )
                     : Icon(
                         icon,
                         size: 22,
-                        color: Colors.white.withValues(
+                        color: AppColors.nightInk.withValues(
                           alpha: active ? 1 : 0.86,
                         ),
                       ),
@@ -2257,7 +2282,9 @@ class _ActionButton extends StatelessWidget {
                   Icon(
                     icon,
                     size: iconSize,
-                    color: Colors.white.withValues(alpha: active ? 1 : 0.86),
+                    color: AppColors.nightInk.withValues(
+                      alpha: active ? 1 : 0.86,
+                    ),
                   ),
                   SizedBox(height: iconGap),
                   Text(
@@ -2269,7 +2296,7 @@ class _ActionButton extends StatelessWidget {
                       fontSize: fontSize,
                       height: 1.1,
                       fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                      color: Colors.white.withValues(
+                      color: AppColors.nightInk.withValues(
                         alpha: active ? 0.95 : 0.62,
                       ),
                     ),
@@ -2379,9 +2406,9 @@ class _InfoRow extends StatelessWidget {
             child: selectable
                 ? SelectableText(
                     value,
-                    style: AppType.body.copyWith(fontSize: 13),
+                    style: AppType.body.copyWith(fontSize: 12),
                   )
-                : Text(value, style: AppType.body.copyWith(fontSize: 13)),
+                : Text(value, style: AppType.body.copyWith(fontSize: 12)),
           ),
         ],
       ),

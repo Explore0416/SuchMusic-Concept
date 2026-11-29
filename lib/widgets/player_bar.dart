@@ -4,6 +4,7 @@ import 'package:marquee/marquee.dart';
 
 import '../models/song_model.dart';
 import '../services/audio_player_service.dart';
+import '../theme/app_theme.dart';
 
 /// 横屏 / 平板形态的**常驻底部播放条**（参考 PC 版 SuchMusic-NG 的 PlayerBar）。
 ///
@@ -49,8 +50,7 @@ class PlayerBar extends StatelessWidget {
 
   final double height;
 
-  static const Color _accent = Color(0xFF2F84FE);
-  static const Color _sub = Color(0xFF838383);
+  // 强调色 / 次级文字统一走令牌（旧本地常量已移除）
 
   double get _progress {
     if (duration.inMilliseconds <= 0) return 0;
@@ -68,8 +68,8 @@ class PlayerBar extends StatelessWidget {
     return Container(
       height: height,
       decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFEDEDED))),
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.hairline)),
       ),
       child: Stack(
         children: [
@@ -86,7 +86,7 @@ class PlayerBar extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg),
             child: Row(
               children: [
                 Expanded(flex: 3, child: _buildSongInfo()),
@@ -116,7 +116,7 @@ class PlayerBar extends StatelessWidget {
               child: _PlayerBarCover(song: song),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpace.md),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -125,7 +125,7 @@ class PlayerBar extends StatelessWidget {
                 _marquee(
                   name,
                   const TextStyle(
-                    color: Colors.black,
+                    color: AppColors.ink,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
@@ -136,7 +136,7 @@ class PlayerBar extends StatelessWidget {
                     artist,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: _sub, fontSize: 12),
+                    style: const TextStyle(color: AppColors.inkSecondary, fontSize: 12),
                   ),
               ],
             ),
@@ -188,7 +188,7 @@ class PlayerBar extends StatelessWidget {
             PlayMode.loop => 'assets/images/svg/Play_cycle.svg',
           },
           size: 20,
-          color: _sub,
+          color: AppColors.inkSecondary,
           onTap: onTogglePlayMode,
           tooltip: '播放模式',
           animate: true,
@@ -197,7 +197,7 @@ class PlayerBar extends StatelessWidget {
         _iconButton(
           asset: 'assets/images/svg/Previous.svg',
           size: 24,
-          color: Colors.black87,
+          color: AppColors.ink,
           onTap: hasSong ? onPrevious : null,
           tooltip: '上一首',
         ),
@@ -207,7 +207,7 @@ class PlayerBar extends StatelessWidget {
         _iconButton(
           asset: 'assets/images/svg/Next.svg',
           size: 24,
-          color: Colors.black87,
+          color: AppColors.ink,
           onTap: hasSong ? onNext : null,
           tooltip: '下一首',
         ),
@@ -222,7 +222,7 @@ class PlayerBar extends StatelessWidget {
         width: 44,
         height: 44,
         child: Material(
-          color: enabled ? _accent : const Color(0xFFC4C4C4),
+          color: enabled ? AppColors.brand : AppColors.inkDisabled,
           shape: const CircleBorder(),
           child: InkWell(
             customBorder: const CircleBorder(),
@@ -234,8 +234,11 @@ class PlayerBar extends StatelessWidget {
                     : 'assets/images/svg/Play.svg',
                 width: 20,
                 height: 20,
-                colorFilter:
-                    const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                // onBrand：播放键图标
+                colorFilter: const ColorFilter.mode(
+                  Colors.white,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
           ),
@@ -252,16 +255,16 @@ class PlayerBar extends StatelessWidget {
         Text(
           '${_fmt(position)} / ${_fmt(duration)}',
           style: const TextStyle(
-            color: _sub,
+            color: AppColors.inkSecondary,
             fontSize: 12,
             fontFeatures: [FontFeature.tabularFigures()],
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpace.md),
         _iconButton(
           asset: 'assets/images/svg/Playlist_Alternate.svg',
           size: 22,
-          color: Colors.black87,
+          color: AppColors.ink,
           onTap: onOpenPlayer,
           tooltip: '打开播放页',
         ),
@@ -282,7 +285,7 @@ class PlayerBar extends StatelessWidget {
       width: size,
       height: size,
       colorFilter: ColorFilter.mode(
-        onTap == null ? const Color(0xFFC4C4C4) : color,
+        onTap == null ? AppColors.inkDisabled : color,
         BlendMode.srcIn,
       ),
     );
@@ -348,10 +351,10 @@ class _ProgressLine extends StatelessWidget {
             height: 2,
             child: Stack(
               children: [
-                Container(color: const Color(0xFFE6E6E6)),
+                Container(color: AppColors.hairline),
                 FractionallySizedBox(
                   widthFactor: progress,
-                  child: Container(color: PlayerBar._accent),
+                  child: Container(color: AppColors.brand),
                 ),
               ],
             ),
@@ -407,7 +410,7 @@ class _PlayerBarCoverState extends State<_PlayerBarCover> {
       'assets/images/SuchMusic@1x.png',
       fit: BoxFit.cover,
       errorBuilder: (_, _, _) =>
-          Container(color: const Color(0xFFE8E8E8)),
+          Container(color: AppColors.surfaceMuted),
     );
   }
 }

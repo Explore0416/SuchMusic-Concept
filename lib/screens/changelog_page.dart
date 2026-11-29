@@ -97,11 +97,14 @@ class _ChangelogPageState extends State<ChangelogPage> {
     if (_error != null) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSpace.xxl),
           child: Text(
             _error!,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF999999)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.inkTertiary,
+            ),
           ),
         ),
       );
@@ -110,7 +113,10 @@ class _ChangelogPageState extends State<ChangelogPage> {
       return const Center(
         child: Text(
           '暂无更新记录',
-          style: TextStyle(fontSize: 13, color: Color(0xFF999999)),
+          style: TextStyle(
+            fontSize: 12,
+            color: AppColors.inkTertiary,
+          ),
         ),
       );
     }
@@ -150,7 +156,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
                         ),
                       ),
                       if (i == 0) ...[
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpace.sm),
                         const AppTag(
                           text: '当前最新',
                           color: AppColors.brand,
@@ -165,13 +171,13 @@ class _ChangelogPageState extends State<ChangelogPage> {
                             color: AppColors.inkTertiary,
                           ),
                         ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: AppSpace.xs),
                       Icon(
                         open
                             ? Icons.keyboard_arrow_up_rounded
                             : Icons.keyboard_arrow_down_rounded,
                         size: 20,
-                        color: const Color(0xFFCCCCCC),
+                        color: AppColors.inkDisabled,
                       ),
                     ],
                   ),
@@ -208,7 +214,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
         );
       case ChangelogBlockKind.quote:
         return Container(
-          margin: const EdgeInsets.only(top: 4, bottom: 2),
+          margin: const EdgeInsets.only(top: AppSpace.xs, bottom: 2),
           padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
           decoration: BoxDecoration(
             color: AppColors.surfaceMuted,
@@ -231,7 +237,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
                   width: b.level > 1 ? 4 : 5,
                   height: b.level > 1 ? 4 : 5,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFBFBFBF),
+                    color: AppColors.inkTertiary,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -251,7 +257,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
         );
       case ChangelogBlockKind.table:
         return Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: const EdgeInsets.only(top: AppSpace.xs),
           child: Text.rich(
             TextSpan(children: _inline(b.text)),
             style: AppType.caption.copyWith(height: 1.55),
@@ -259,13 +265,13 @@ class _ChangelogPageState extends State<ChangelogPage> {
         );
       case ChangelogBlockKind.text:
         return Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: const EdgeInsets.only(top: AppSpace.xs),
           child: Text.rich(
             TextSpan(children: _inline(b.text)),
             style: const TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               height: 1.6,
-              color: Color(0xFF666666),
+              color: AppColors.inkSecondary,
             ),
           ),
         );
@@ -287,7 +293,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
             text: m.group(1),
             style: const TextStyle(
               fontWeight: FontWeight.w600,
-              color: Color(0xFF444444),
+              color: AppColors.ink,
             ),
           ),
         );
@@ -298,7 +304,7 @@ class _ChangelogPageState extends State<ChangelogPage> {
             style: const TextStyle(
               fontFamily: 'monospace',
               fontSize: 12,
-              color: Color(0xFF555555),
+              color: AppColors.inkSecondary,
             ),
           ),
         );

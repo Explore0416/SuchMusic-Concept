@@ -507,7 +507,7 @@ class HotRankRow extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpace.sm),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.row),
                     child: SizedBox(
                       width: HotRankList.coverSide,
                       height: HotRankList.coverSide,

@@ -151,7 +151,7 @@ class _UserPlaylistDetailPageState extends State<UserPlaylistDetailPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.play_arrow_rounded, size: 18),
-                SizedBox(width: 4),
+                SizedBox(width: AppSpace.xs),
                 Text('播放全部'),
               ],
             ),
@@ -198,7 +198,7 @@ class _UserPlaylistDetailPageState extends State<UserPlaylistDetailPage> {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.row),
                 child: SizedBox(
                   width: 40,
                   height: 40,

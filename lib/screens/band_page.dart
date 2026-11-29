@@ -87,9 +87,9 @@ class _BandPageState extends State<BandPage> {
   };
 
   Color get _stateColor => switch (_band.state) {
-    BandConnectionState.ready => const Color(0xFF2F84FE),
-    BandConnectionState.connecting => const Color(0xFFFF9800),
-    _ => const Color(0xFF838383),
+    BandConnectionState.ready => AppColors.brand, // 选中 / 就绪：品牌蓝
+    BandConnectionState.connecting => AppColors.warning,
+    _ => AppColors.inkSecondary,
   };
 
   String get _wearAppText => switch (_band.wearAppInstallState) {
@@ -154,8 +154,8 @@ class _BandPageState extends State<BandPage> {
                             _band.sdkReady ? '已就绪' : '未就绪',
                             s,
                             valueColor: _band.sdkReady
-                                ? const Color(0xFF2F84FE)
-                                : const Color(0xFF838383),
+                                ? AppColors.brand
+                                : AppColors.inkSecondary,
                           ),
                           _divider(s),
                           _statusRow('手环端快应用', _wearAppText, s),
@@ -194,8 +194,8 @@ class _BandPageState extends State<BandPage> {
                                   : '未授予',
                               s,
                               valueColor: (_diag?['permissionGranted'] == true)
-                                  ? const Color(0xFF2F84FE)
-                                  : const Color(0xFFFF9800),
+                                  ? AppColors.brand
+                                  : AppColors.warning,
                             ),
                             _divider(s),
                             _statusRow(
@@ -225,15 +225,15 @@ class _BandPageState extends State<BandPage> {
                                 Text(
                                   '启用手环控制',
                                   style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 16 * s,
+                                    color: AppColors.ink,
+                                    fontSize: 15 * s,
                                   ),
                                 ),
                                 SizedBox(height: 2 * s),
                                 Text(
                                   '允许手环控制播放 / 暂停 / 切歌 / 进度',
                                   style: TextStyle(
-                                    color: const Color(0xFF838383),
+                                    color: AppColors.inkSecondary,
                                     fontSize: 12 * s,
                                   ),
                                 ),
@@ -258,8 +258,8 @@ class _BandPageState extends State<BandPage> {
                             child: Text(
                               '刷新连接状态',
                               style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 16 * s,
+                                color: AppColors.ink,
+                                fontSize: 15 * s,
                               ),
                             ),
                           ),
@@ -273,7 +273,7 @@ class _BandPageState extends State<BandPage> {
                             const Icon(
                               Icons.refresh,
                               size: 20,
-                              color: Color(0xFF2F84FE),
+                              color: AppColors.brand,
                             ),
                         ],
                       ),
@@ -320,7 +320,7 @@ class _BandPageState extends State<BandPage> {
         children: [
           Text(
             label,
-            style: TextStyle(color: Colors.black, fontSize: 15 * s),
+            style: TextStyle(color: AppColors.ink, fontSize: 15 * s),
           ),
           const Spacer(),
           Flexible(
@@ -330,7 +330,7 @@ class _BandPageState extends State<BandPage> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: valueColor,
-                fontSize: 13.5 * s,
+                fontSize: 12 * s,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -345,7 +345,7 @@ class _BandPageState extends State<BandPage> {
                 child: const Icon(
                   Icons.copy,
                   size: 17,
-                  color: Color(0xFF2F84FE),
+                  color: AppColors.brand,
                 ),
               ),
             ),
@@ -470,6 +470,7 @@ class _BandPageState extends State<BandPage> {
                   child: Text(
                     '${i + 1}',
                     style: AppType.caption.copyWith(
+                      // onBrand：品牌蓝圆片上的序号
                       color: Colors.white,
                       fontWeight: FontWeight.w700,
                       height: 1.1,
@@ -506,7 +507,7 @@ class _BandPageState extends State<BandPage> {
         padding: EdgeInsets.all(4 * s),
         decoration: BoxDecoration(
           color: value ? AppColors.ink : AppColors.surfaceMuted,
-          borderRadius: BorderRadius.circular(84),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
         ),
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 150),
@@ -516,6 +517,7 @@ class _BandPageState extends State<BandPage> {
             width: 23 * s,
             height: 23 * s,
             decoration: const BoxDecoration(
+              // 开关滑块：白色拇指（开关组件语义）
               color: Colors.white,
               shape: BoxShape.circle,
             ),

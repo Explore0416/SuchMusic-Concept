@@ -211,7 +211,7 @@ class _ThirdPartyAuthPageState extends State<ThirdPartyAuthPage> {
             child: Text(_initialOf(request.displayName), style: AppType.title),
           );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppRadius.row),
       child: SizedBox(width: 64, height: 64, child: child),
     );
   }
@@ -364,7 +364,7 @@ class _ScopeTile extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               color: AppColors.surfaceMuted,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.row),
             ),
             child: Icon(scope.icon, size: 20, color: AppColors.inkSecondary),
           ),

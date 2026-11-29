@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/audio_player_service.dart';
 import '../services/sound_effect_service.dart';
+import '../theme/app_theme.dart';
 import 'design_dialog.dart';
 
 /// 弹出「音效」选择底部弹窗。
@@ -14,10 +15,10 @@ import 'design_dialog.dart';
 Future<String?> showSoundEffectSheet(BuildContext context) {
   return showModalBottomSheet<String>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: AppColors.surface,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
     ),
     builder: (ctx) {
       final bottom = MediaQuery.of(ctx).viewInsets.bottom;
@@ -42,9 +43,7 @@ class SoundEffectSheet extends StatelessWidget {
   /// 结果回调：应用预设时回传 code，关闭音效时回传 `off`
   final ValueChanged<String>? onResult;
 
-  static const Color _accent = Color(0xFF2F84FE);
-  static const Color _sub = Color(0xFF838383);
-  static const Color _divider = Color(0xFFEEEEEE);
+  // 强调 / 次级 / 分隔统一走令牌（旧本地常量已移除）
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +131,7 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _buildHeader(),
-        const Divider(height: 1, color: SoundEffectSheet._divider),
+        const Divider(height: 1, color: AppColors.hairline),
         Flexible(child: _buildList()),
         _buildFooter(),
       ],
@@ -142,22 +141,26 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
   /// 顶部：标题 + 关闭
   Widget _buildHeader() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: 14),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           const Text(
             '音效',
             style: TextStyle(
-              color: Colors.black87,
-              fontSize: 16,
+              color: AppColors.ink,
+              fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
           ),
           GestureDetector(
             onTap: () => Navigator.pop(context),
             behavior: HitTestBehavior.opaque,
-            child: const Icon(Icons.close, color: Colors.black54, size: 22),
+            child: const Icon(
+              Icons.close,
+              color: AppColors.inkSecondary,
+              size: 22,
+            ),
           ),
         ],
       ),
@@ -174,7 +177,7 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
             height: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: SoundEffectSheet._accent,
+              color: AppColors.brand,
             ),
           ),
         ),
@@ -185,7 +188,7 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
         padding: EdgeInsets.fromLTRB(16, 24, 16, 28),
         child: Text(
           '音效增强暂不可用（当前设备/系统未提供所需能力）',
-          style: TextStyle(color: SoundEffectSheet._sub, fontSize: 13),
+          style: TextStyle(color: AppColors.inkSecondary, fontSize: 12),
         ),
       );
     }
@@ -202,11 +205,11 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
     final selected = preset.code == _current;
     return ListTile(
       dense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: 2),
       title: Text(
         preset.name,
         style: TextStyle(
-          color: selected ? SoundEffectSheet._accent : Colors.black87,
+          color: selected ? AppColors.brand : AppColors.ink,
           fontSize: 15,
           fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
         ),
@@ -218,12 +221,12 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: SoundEffectSheet._sub,
+                color: AppColors.inkSecondary,
                 fontSize: 12,
               ),
             ),
       trailing: selected
-          ? const Icon(Icons.check, color: SoundEffectSheet._accent, size: 20)
+          ? const Icon(Icons.check, color: AppColors.brand, size: 20)
           : null,
       onTap: () => _apply(preset),
     );
@@ -237,8 +240,8 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Divider(height: 1, color: SoundEffectSheet._divider),
-          const SizedBox(height: 12),
+          const Divider(height: 1, color: AppColors.hairline),
+          const SizedBox(height: AppSpace.md),
           GestureDetector(
             onTap: enabled ? _disable : null,
             behavior: HitTestBehavior.opaque,
@@ -248,25 +251,25 @@ class _SoundEffectBodyState extends State<_SoundEffectBody> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: enabled
-                    ? SoundEffectSheet._accent
-                    : const Color(0xFFB9D0F5),
-                borderRadius: BorderRadius.circular(10),
+                    ? AppColors.brand
+                    : AppColors.brandSoft, // 未选中滑块轨道：品牌浅底
+                borderRadius: BorderRadius.circular(AppRadius.row),
               ),
               child: const Text(
                 '关闭音效',
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 15.5,
+                  color: Colors.white, // onBrand：选中滑块拇指
+                  fontSize: 15,
                   fontWeight: FontWeight.w500,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpace.sm),
           const Text(
             '基于系统 DynamicsProcessing 绑定当前播放会话处理，开始播放后自动生效',
             textAlign: TextAlign.center,
-            style: TextStyle(color: SoundEffectSheet._sub, fontSize: 12),
+            style: TextStyle(color: AppColors.inkSecondary, fontSize: 12),
           ),
         ],
       ),

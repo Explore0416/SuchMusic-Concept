@@ -7,6 +7,7 @@ import '../services/kugou_credential_service.dart';
 import '../services/sources/kugou_credential_parser.dart';
 import '../services/sources/kugou_login_models.dart';
 import '../services/sources/kugou_login_service.dart';
+import '../theme/app_theme.dart';
 import 'design_dialog.dart';
 import 'kugou_qr_panel.dart';
 
@@ -162,8 +163,8 @@ class _KugouLoginSheetState extends State<_KugouLoginSheet> {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.card),
       ),
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
       child: Column(
@@ -172,20 +173,20 @@ class _KugouLoginSheetState extends State<_KugouLoginSheet> {
           const Text(
             '扫码登录',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.black87,
+              color: AppColors.ink,
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpace.xxl),
           Container(
             width: 200,
             height: 200,
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpace.md),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFEEEEEE)),
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(AppRadius.row),
+              border: Border.all(color: AppColors.hairline),
             ),
             child: KugouQrPanel(
               state: _state,
@@ -194,19 +195,19 @@ class _KugouLoginSheetState extends State<_KugouLoginSheet> {
               showStatus: false,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpace.lg),
           Text(
             info.$1,
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 15,
               color: info.$2,
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpace.lg),
           if (canRefresh)
             SizedBox(
               width: double.infinity,
@@ -214,10 +215,11 @@ class _KugouLoginSheetState extends State<_KugouLoginSheet> {
               child: ElevatedButton(
                 onPressed: _start,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2F84FE),
+                  backgroundColor: AppColors.brand,
+                  // onBrand：主行动按钮
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.row),
                   ),
                 ),
                 child: const Text('刷新二维码', style: TextStyle(fontSize: 15)),
@@ -227,11 +229,11 @@ class _KugouLoginSheetState extends State<_KugouLoginSheet> {
             TextButton(
               onPressed: _manualInput,
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF838383),
+                foregroundColor: AppColors.inkSecondary,
               ),
               child: const Text(
                 '扫码不成功？手动输入凭证',
-                style: TextStyle(fontSize: 13),
+                style: TextStyle(fontSize: 12),
               ),
             ),
         ],

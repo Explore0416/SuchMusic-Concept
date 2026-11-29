@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../services/sources/kugou_login_models.dart';
+import '../theme/app_theme.dart';
 
 /// 二维码展示 + 状态提示（纯展示组件，无网络逻辑，便于 widget 测试）。
 ///
@@ -42,7 +43,7 @@ class KugouQrPanel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         qr,
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpace.md),
         _buildStatus(context),
       ],
     );
@@ -76,12 +77,12 @@ class KugouQrPanel extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      color: Colors.white,
+      color: AppColors.surface,
       alignment: Alignment.center,
       child: QrImageView(
         data: s.placeholderUrl,
         size: size,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.surface,
       ),
     );
   }
@@ -91,12 +92,12 @@ class KugouQrPanel extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F2F4),
+        color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
       child: const Text('获取二维码中…',
-          style: TextStyle(color: Color(0xFF838383), fontSize: 14)),
+          style: TextStyle(color: AppColors.inkSecondary, fontSize: 15)),
     );
   }
 
@@ -113,18 +114,18 @@ class KugouQrPanel extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 15,
             color: info.$2,
             fontWeight: FontWeight.w500,
           ),
         ),
         if (canRefresh && onRefresh != null) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpace.sm),
           TextButton(
             onPressed: onRefresh,
             style: TextButton.styleFrom(
               minimumSize: const Size(48, 48),
-              foregroundColor: const Color(0xFF2F84FE),
+              foregroundColor: AppColors.brand,
             ),
             child: const Text('刷新二维码'),
           ),
@@ -152,16 +153,16 @@ class KugouQrPanel extends StatelessWidget {
 (String, Color) kugouQrStatusInfo(QrLoginState state, {String? scanHint}) {
   switch (state) {
     case QrLoginState.waiting:
-      return (scanHint ?? '请使用酷狗概念版 App 扫码', Colors.black87);
+      return (scanHint ?? '请使用酷狗概念版 App 扫码', AppColors.ink);
     case QrLoginState.scanned:
-      return ('已扫码，请在手机上确认', const Color(0xFF2F84FE));
+      return ('已扫码，请在手机上确认', AppColors.brand);
     case QrLoginState.confirmed:
-      return ('已确认，正在登录…', const Color(0xFF2F84FE));
+      return ('已确认，正在登录…', AppColors.brand);
     case QrLoginState.expired:
-      return ('二维码已过期，正在刷新…', const Color(0xFFE53935));
+      return ('二维码已过期，正在刷新…', AppColors.warning);
     case QrLoginState.success:
-      return ('登录成功', const Color(0xFF2F84FE));
+      return ('登录成功', AppColors.success);
     case QrLoginState.failed:
-      return ('获取失败，点击重试', const Color(0xFFE53935));
+      return ('获取失败，点击重试', AppColors.danger);
   }
 }

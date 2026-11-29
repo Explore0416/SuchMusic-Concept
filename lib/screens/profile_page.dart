@@ -406,7 +406,7 @@ class _ProfilePageState extends State<ProfilePage> {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.row),
                 child: Container(
                   width: 44,
                   height: 44,
@@ -656,7 +656,7 @@ class _FeatureLine extends StatelessWidget {
             height: 32,
             decoration: BoxDecoration(
               color: AppColors.surfaceMuted,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.row),
             ),
             child: Icon(icon, size: 18, color: AppColors.inkSecondary),
           ),
