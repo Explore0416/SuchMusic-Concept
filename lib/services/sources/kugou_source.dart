@@ -120,7 +120,11 @@ class KugouSource implements MusicSource {
   // ── 搜索 ──────────────────────────────────────────────────
 
   @override
-  Future<List<SongModel>> search(String keyword, {int limit = 30}) async {
+  Future<List<SongModel>> search(
+    String keyword, {
+    int limit = 30,
+    int page = 1,
+  }) async {
     final kw = keyword.trim();
     if (kw.isEmpty) return [];
 
@@ -130,15 +134,15 @@ class KugouSource implements MusicSource {
     _searchCancel = token;
 
     // 1) 主路径：需签名 complexsearch（唯一主路径）
-    final primary = await _searchComplex(kw, limit, token);
+    final primary = await _searchComplex(kw, limit, page, token);
     if (primary.isNotEmpty) return primary;
 
     // 2) 兜底：免签名 mobilecdn（仅主路径为空时；容忍其失败）
-    return _searchMobileCdn(kw, limit, token);
+    return _searchMobileCdn(kw, limit, page, token);
   }
 
   Future<List<SongModel>> _searchComplex(
-      String kw, int limit, CancelToken token) async {
+      String kw, int limit, int page, CancelToken token) async {
     try {
       // 概念版 Web 端签名所需**完整**参数集（漏参数 → error_code=20006）
       final params = <String, dynamic>{
@@ -150,7 +154,7 @@ class KugouSource implements MusicSource {
         'mid': KugouDevice.mid,
         'uuid': KugouDevice.uuid,
         'keyword': kw,
-        'page': 1,
+        'page': page,
         'pagesize': limit,
         'bitrate': 0,
         'isfuzzy': 0,
@@ -192,14 +196,14 @@ class KugouSource implements MusicSource {
   }
 
   Future<List<SongModel>> _searchMobileCdn(
-      String kw, int limit, CancelToken token) async {
+      String kw, int limit, int page, CancelToken token) async {
     try {
       final res = await _dio.get(
         '${KugouConfig.mobileCdnHost}/api/v3/search/song',
         queryParameters: {
           'format': 'json',
           'keyword': kw,
-          'page': 1,
+          'page': page,
           'pagesize': limit,
           'showtype': 1,
         },

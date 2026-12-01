@@ -33,9 +33,17 @@ class NeteaseSource implements MusicSource {
   bool get isConfigured => true;
 
   @override
-  Future<List<SongModel>> search(String keyword, {int limit = 30}) async {
+  Future<List<SongModel>> search(
+    String keyword, {
+    int limit = 30,
+    int page = 1,
+  }) async {
     try {
-      return await _api.search(keyword, limit: limit);
+      return await _api.search(
+        keyword,
+        limit: limit,
+        offset: (page - 1) * limit,
+      );
     } catch (e) {
       debugPrint('❌ 网易云搜索失败: $e');
       return [];

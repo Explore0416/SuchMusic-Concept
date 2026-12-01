@@ -42,6 +42,17 @@ class _SearchPageState extends State<SearchPage> {
   /// 已提交的关键词，用于在结果里高亮
   String _submittedQuery = '';
 
+  /// ── 结果分页 ──────────────────────────────────────────────
+  ///
+  /// 酷狗 complexsearch 单页最多约 30 条，且接口按 `page` / `pagesize` 分页。
+  /// 旧实现只请求 `page: 1` 且不传 limit（默认 30），于是无论结果有多少，
+  /// 用户永远只能看到 30 首。现在滚到底部自动续页，直到某页不满或为空。
+  static const int _pageSize = 30;
+  final ScrollController _resultScroll = ScrollController();
+  int _page = 1;
+  bool _hasMore = true;
+  bool _loadingMore = false;
+
   StreamSubscription<SongSource>? _sourceSub;
   Timer? _suggestDebounce;
 
@@ -51,6 +62,7 @@ class _SearchPageState extends State<SearchPage> {
     _loadHistory();
     _loadHotKeys();
     _searchController.addListener(_onSearchTextChanged);
+    _resultScroll.addListener(_onResultScroll);
     // 音源切换后刷新热搜并清空旧结果
     _sourceSub = SourceManager().onSourceChanged.listen((_) {
       if (!mounted) return;
@@ -153,15 +165,19 @@ class _SearchPageState extends State<SearchPage> {
       _searchResults = [];
       _suggestions = [];
       _submittedQuery = query;
+      _page = 1;
+      _hasMore = true;
+      _loadingMore = false;
     });
 
     try {
-      // 走当前音源搜索（网易云 / 酷狗概念版）
-      final results = await SourceManager().source.search(query);
+      // 走当前音源搜索（网易云 / 酷狗概念版），第 1 页
+      final results = await _fetchPage(query, 1);
       if (mounted) {
         setState(() {
           _searchResults = results;
           _isLoading = false;
+          _hasMore = results.length >= _pageSize;
           if (results.isEmpty) {
             _errorMessage = '未找到相关歌曲';
           }
@@ -175,6 +191,45 @@ class _SearchPageState extends State<SearchPage> {
               '搜索失败: ${e.toString().replaceFirst('Exception: ', '')}';
         });
       }
+    }
+  }
+
+  Future<List<SongModel>> _fetchPage(String query, int page) {
+    return SourceManager().source.search(query, limit: _pageSize, page: page);
+  }
+
+  /// 接近底部时续页。
+  ///
+  /// 同一时刻只允许一个续页在飞：酷狗音源层会用「取消上一次搜索」来避免旧
+  /// 结果覆盖新搜索，并发翻页会互相打断，反而拿不到数据。
+  Future<void> _loadMore() async {
+    if (_loadingMore || !_hasMore || _isLoading) return;
+    final query = _submittedQuery;
+    if (query.isEmpty) return;
+
+    setState(() => _loadingMore = true);
+    try {
+      final next = await _fetchPage(query, _page + 1);
+      if (!mounted || _submittedQuery != query) return;
+      final seen = _searchResults.map((s) => s.id).toSet();
+      final fresh = next.where((s) => seen.add(s.id)).toList();
+      setState(() {
+        _page += 1;
+        _searchResults = [..._searchResults, ...fresh];
+        // 满页、且确实带来新歌才继续翻：接口重复吐同一页时不会原地打转
+        _hasMore = next.length >= _pageSize && fresh.isNotEmpty;
+        _loadingMore = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _loadingMore = false);
+    }
+  }
+
+  void _onResultScroll() {
+    if (!_resultScroll.hasClients) return;
+    final position = _resultScroll.position;
+    if (position.pixels >= position.maxScrollExtent - 480) {
+      _loadMore();
     }
   }
 
@@ -219,6 +274,7 @@ class _SearchPageState extends State<SearchPage> {
     _suggestDebounce?.cancel();
     _searchController.removeListener(_onSearchTextChanged);
     _searchController.dispose();
+    _resultScroll.dispose();
     _sourceSub?.cancel();
     _focusNode.dispose();
     super.dispose();
@@ -642,16 +698,56 @@ class _SearchPageState extends State<SearchPage> {
     }
 
     return ListView.builder(
+      controller: _resultScroll,
       padding: const EdgeInsets.only(
         left: AppSpace.page,
         right: AppSpace.page,
         bottom: AppSpace.xxxl,
       ),
-      itemCount: _searchResults.length + 1,
+      itemCount: _searchResults.length + 2,
       itemBuilder: (context, index) {
         if (index == 0) return _buildResultHeader();
-        return _buildSongRow(_searchResults[index - 1]);
+        if (index <= _searchResults.length) {
+          return _buildSongRow(_searchResults[index - 1]);
+        }
+        return _buildResultFooter();
       },
+    );
+  }
+
+  /// 结果列表底部：加载中 / 还有更多 / 已到末尾
+  Widget _buildResultFooter() {
+    if (_loadingMore) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: AppSpace.xl),
+        child: Center(
+          child: SizedBox(
+            width: 18,
+            height: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    }
+    if (_hasMore) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpace.xl),
+        child: Center(
+          child: Text(
+            '继续上滑，加载更多',
+            style: AppType.caption.copyWith(color: AppColors.inkTertiary),
+          ),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpace.xl),
+      child: Center(
+        child: Text(
+          '已显示全部 ${_searchResults.length} 首',
+          style: AppType.caption.copyWith(color: AppColors.inkTertiary),
+        ),
+      ),
     );
   }
 

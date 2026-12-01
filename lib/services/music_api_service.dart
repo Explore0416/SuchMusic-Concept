@@ -152,10 +152,14 @@ class MusicApiService {
     throw Exception('获取每日推荐失败: ${result.realMsg}');
   }
 
-  Future<List<SongModel>> search(String keywords, {int limit = 30}) async {
+  Future<List<SongModel>> search(
+    String keywords, {
+    int limit = 30,
+    int offset = 0,
+  }) async {
     try {
-      final result =
-          await NeteaseMusicApi().searchSong(keywords, limit: limit);
+      final result = await NeteaseMusicApi()
+          .searchSong(keywords, limit: limit, offset: offset);
       if (result.code != 200) {
         throw Exception('搜索失败: ${result.realMsg}');
       }

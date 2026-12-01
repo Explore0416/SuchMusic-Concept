@@ -164,6 +164,41 @@ void main() {
       final source = KugouSource.withDio(fakeDio(adapter));
       expect(await source.search('周杰伦'), isEmpty);
     });
+
+    test('分页：page 透传到接口，第 2 页拿到的是另一批结果', () async {
+      // 回归「搜任何词都只有 30 首」：旧实现把 page 写死为 1，
+      // 上层再想翻页也只能拿到第一页。
+      final seenPages = <String>[];
+      final adapter = routed({
+        'complexsearch.kugou.com': (o) async {
+          final page = o.queryParameters['page'].toString();
+          seenPages.add(page);
+          return jsonResponse({
+            'status': 1,
+            'error_code': 0,
+            'data': {
+              'lists': [
+                {
+                  'SongName': '第 $page 页的歌',
+                  'SingerName': '某歌手',
+                  'FileHash': 'H$page',
+                  'EMixSongID': 'MIX$page',
+                }
+              ]
+            }
+          });
+        },
+      });
+      final source = KugouSource.withDio(fakeDio(adapter));
+
+      final first = await source.search('测试', limit: 30, page: 1);
+      final second = await source.search('测试', limit: 30, page: 2);
+
+      expect(seenPages, ['1', '2'], reason: 'page 必须是请求参数，不能写死');
+      expect(first.single.name, '第 1 页的歌');
+      expect(second.single.name, '第 2 页的歌');
+      expect(first.single.hash, isNot(second.single.hash));
+    });
   });
 
   group('取播放地址使用概念版 lite 盐值（REQ-L3）', () {

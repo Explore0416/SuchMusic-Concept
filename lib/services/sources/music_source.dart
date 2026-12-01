@@ -19,7 +19,16 @@ abstract class MusicSource {
   /// 是否已配置（酷狗需 token + userid）
   bool get isConfigured;
 
-  Future<List<SongModel>> search(String keyword, {int limit = 30});
+  /// 搜索单曲。
+  ///
+  /// [page] 从 1 开始，[limit] 是**每页**条数。上层（搜索页）靠翻页实现
+  /// 「加载更多」，而不是一次把全部结果拉回来——酷狗 complexsearch 单页
+  /// 上限约 30 条，写死 30 且不翻页就是「永远只有 30 首」的根因。
+  Future<List<SongModel>> search(
+    String keyword, {
+    int limit = 30,
+    int page = 1,
+  });
 
   Future<List<String>> hotSearch();
 
